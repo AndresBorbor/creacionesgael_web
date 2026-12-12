@@ -1,6 +1,6 @@
 import type { Categoria } from "../types";
 
-const COLORES = ["#FF7A9C", "#FFB703", "#5CC8E8", "#3BB273", "#A68BFF", "#FF9F43"];
+const COLORES = ["#F4B6C8", "#E8CFC2", "#EBD9CC", "#9CC3A9", "#CFA3B8", "#E3A1B4"];
 
 interface Props {
   categorias: Categoria[];

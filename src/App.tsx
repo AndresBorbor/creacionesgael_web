@@ -215,7 +215,7 @@ export function App({
           />
 
           {error && (
-            <AvisoGrande dibujo="nube" color="#B8C4D6" titulo="No pudimos cargar el catálogo" texto={error} alerta>
+            <AvisoGrande dibujo="nube" color="#D9CFCC" titulo="No pudimos cargar el catálogo" texto={error} alerta>
               <button type="button" className="btn btn--rosa" onClick={() => setIntento((n) => n + 1)}>
                 Reintentar
               </button>
@@ -263,9 +263,9 @@ export function App({
           {cargando && !primeraCarga && (
             <div className="cargador" role="status">
               <span className="bolitas" aria-hidden="true">
-                <i style={{ ["--c" as string]: "#FF7A9C" }} />
-                <i style={{ ["--c" as string]: "#FFC93C" }} />
-                <i style={{ ["--c" as string]: "#5CC8E8" }} />
+                <i style={{ ["--c" as string]: "#F4B6C8" }} />
+                <i style={{ ["--c" as string]: "#F3D2B3" }} />
+                <i style={{ ["--c" as string]: "#EBD9CC" }} />
               </span>
               Cargando más productos…
             </div>

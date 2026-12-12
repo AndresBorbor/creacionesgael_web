@@ -13,9 +13,9 @@ export function Cargando({ tarjetas = 6 }: { tarjetas?: number }) {
     <>
       <div className="cargador" role="status">
         <span className="bolitas" aria-hidden="true">
-          <i style={{ ["--c" as string]: "#FF7A9C" }} />
-          <i style={{ ["--c" as string]: "#FFC93C" }} />
-          <i style={{ ["--c" as string]: "#5CC8E8" }} />
+          <i style={{ ["--c" as string]: "#F4B6C8" }} />
+          <i style={{ ["--c" as string]: "#F3D2B3" }} />
+          <i style={{ ["--c" as string]: "#EBD9CC" }} />
         </span>
         <span>
           <span className="solo-lectores">Cargando productos. </span>

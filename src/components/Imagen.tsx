@@ -13,7 +13,7 @@ export function ImagenProducto({ url, alt, className = "" }: Props) {
   if (!url || fallo === url) {
     return (
       <span className={`${className} sin-foto`} role="img" aria-label={`${alt} (sin foto)`}>
-        <Dibujo tipo="flor" color="#FF7A9C" />
+        <Dibujo tipo="flor" color="#F4B6C8" />
       </span>
     );
   }

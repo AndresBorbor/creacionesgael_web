@@ -20,8 +20,8 @@ function puntosEstrella(cx: number, cy: number, R: number, r: number) {
   }).join(" ");
 }
 
-const VERDE = "#3BB273";
-const SOL = "#FFC93C";
+const VERDE = "#9CC3A9";
+const SOL = "#F3D2B3";
 
 interface Props {
   tipo: TipoDibujo;
@@ -31,7 +31,7 @@ interface Props {
 
 export function Dibujo({ tipo, color, className }: Props) {
   const base = useId().replace(/:/g, "");
-  const colores = [color, SOL, VERDE, "#FF5C8A", "#E23E6F"];
+  const colores = [color, SOL, VERDE, "#E3A1B4", "#C2506F"];
   const g = (c: string) => `url(#${base}-${colores.indexOf(c)})`;
   const brillo = (x: number, y: number, rx: number, ry: number, r = 0) => (
     <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#fff" opacity={0.55} transform={`rotate(${r} ${x} ${y})`} />
@@ -48,10 +48,10 @@ export function Dibujo({ tipo, color, className }: Props) {
           </radialGradient>
         ))}
       </defs>
-      <ellipse cx="100" cy="188" rx="62" ry="8" fill="rgba(90,30,20,.14)" />
+      <ellipse cx="100" cy="188" rx="62" ry="8" fill="rgba(120,60,80,.14)" />
       {tipo === "flor" && (
         <>
-          <path d="M100 120 C98 150 104 165 100 186" stroke="#33a065" strokeWidth="11" strokeLinecap="round" fill="none" />
+          <path d="M100 120 C98 150 104 165 100 186" stroke="#8DB89C" strokeWidth="11" strokeLinecap="round" fill="none" />
           <ellipse cx="128" cy="160" rx="26" ry="11" fill={g(VERDE)} transform="rotate(-30 128 160)" />
           <ellipse cx="74" cy="150" rx="22" ry="10" fill={g(VERDE)} transform="rotate(30 74 150)" />
           {[0, 60, 120, 180, 240, 300].map((a) => (
@@ -71,9 +71,9 @@ export function Dibujo({ tipo, color, className }: Props) {
           ].map(([x, y, r]) => (
             <circle key={`${x}${y}`} cx={x} cy={y} r={r} fill={g(color)} />
           ))}
-          <circle cx="88" cy="112" r="5" fill="#3A1E2A" />
-          <circle cx="118" cy="112" r="5" fill="#3A1E2A" />
-          <path d="M96 124q7 6 14 0" stroke="#3A1E2A" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <circle cx="88" cy="112" r="5" fill="#3D2A31" />
+          <circle cx="118" cy="112" r="5" fill="#3D2A31" />
+          <path d="M96 124q7 6 14 0" stroke="#3D2A31" strokeWidth="4" fill="none" strokeLinecap="round" />
           {brillo(90, 70, 14, 7, -20)}
         </>
       )}
@@ -99,10 +99,10 @@ export function Dibujo({ tipo, color, className }: Props) {
         <>
           <rect x="40" y="86" width="120" height="96" rx="16" fill={g(color)} />
           <rect x="30" y="68" width="140" height="34" rx="14" fill={g(color)} />
-          <rect x="90" y="68" width="20" height="114" rx="6" fill={g("#FF5C8A")} />
-          <ellipse cx="78" cy="52" rx="26" ry="16" fill={g("#FF5C8A")} transform="rotate(-25 78 52)" />
-          <ellipse cx="122" cy="52" rx="26" ry="16" fill={g("#FF5C8A")} transform="rotate(25 122 52)" />
-          <circle cx="100" cy="64" r="13" fill={g("#E23E6F")} />
+          <rect x="90" y="68" width="20" height="114" rx="6" fill={g("#E3A1B4")} />
+          <ellipse cx="78" cy="52" rx="26" ry="16" fill={g("#E3A1B4")} transform="rotate(-25 78 52)" />
+          <ellipse cx="122" cy="52" rx="26" ry="16" fill={g("#E3A1B4")} transform="rotate(25 122 52)" />
+          <circle cx="100" cy="64" r="13" fill={g("#C2506F")} />
           {brillo(58, 82, 14, 5)}
         </>
       )}

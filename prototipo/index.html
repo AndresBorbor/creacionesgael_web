@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creaciones Gael prototipo</title>
-<meta name="claude:search" content="Prototipo visual de la tienda web de Creaciones Gael, manualidades en fomix. Muestra un catálogo con filtros, búsqueda, favoritos y una ficha de producto para pedir por WhatsApp. Estilo claymorphism: superficies suaves y abultadas como arcilla, con microinteracciones y animaciones fluidas. Parecido a una tienda en línea o catálogo de manualidades.">
+<meta name="claude:search" content="Prototipo visual de la tienda web de Creaciones Gael, manualidades en fomix. Muestra un catálogo con filtros, búsqueda, favoritos y una ficha de producto para pedir por WhatsApp. Estilo claymorphism: superficies suaves y abultadas como arcilla, con microinteracciones y animaciones fluidas, en una paleta de rosado pastel suave con neutros cálidos. Parecido a una tienda en línea o catálogo de manualidades.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#FFE1D6,#2A1820);
-  --bg2:light-dark(#FFD3C4,#331E28);
-  --clay:light-dark(#FFF6F1,#3D2632);
-  --clay2:light-dark(#FFEDE6,#47303C);
-  --ink:light-dark(#3A1E2A,#FCEFEA);
-  --soft:light-dark(#76505F,#DCC3CC);
-  --rosa:light-dark(#C92D62,#FF7FA6);
-  --rosa-fondo:light-dark(#C92D62,#E0457A);
-  --sol:#FFC93C;
-  --wa:light-dark(#15784A,#1F9E5E);
-  --sd:light-dark(rgba(176,84,60,.32),rgba(0,0,0,.55));
-  --hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.1));
-  --lo:light-dark(rgba(196,112,90,.28),rgba(0,0,0,.4));
+  --bg:light-dark(#FBEFF2,#2B1F24);
+  --bg2:light-dark(#F5E1E7,#33252B);
+  --clay:light-dark(#FFF8FA,#3B2B31);
+  --clay2:light-dark(#F8E9EE,#45333A);
+  --ink:light-dark(#3D2A31,#F8EAEE);
+  --soft:light-dark(#6E5560,#D5BCC5);
+  --rosa:light-dark(#A8456A,#F2A7BE);
+  --rosa-fondo:#B04D72;
+  --sol:#F7C9D6;
+  --wa:#2E7A57;
+  --sd:light-dark(rgba(150,80,100,.24),rgba(0,0,0,.55));
+  --hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.08));
+  --lo:light-dark(rgba(190,120,140,.22),rgba(0,0,0,.4));
   --r:28px;
   --muelle:cubic-bezier(.34,1.56,.64,1);
   --suave:cubic-bezier(.22,1,.36,1);
@@ -53,8 +53,8 @@ button{cursor:pointer}
   transition:transform .35s var(--muelle),box-shadow .3s var(--suave)}
 .btn:hover{transform:translateY(-3px) scale(1.02)}
 .btn:active{transform:translateY(1px) scale(.95,.92);box-shadow:0 4px 10px -6px var(--sd),inset 0 5px 10px var(--lo),inset 0 -3px 6px var(--hi);transition-duration:.08s}
-.btn--rosa{background:var(--rosa-fondo);color:#fff;--lo:rgba(90,0,30,.35);--hi:rgba(255,255,255,.35)}
-.btn--wa{background:var(--wa);color:#fff;--lo:rgba(0,50,20,.35);--hi:rgba(255,255,255,.3)}
+.btn--rosa{background:var(--rosa-fondo);color:#fff;--lo:rgba(110,30,60,.35);--hi:rgba(255,255,255,.35)}
+.btn--wa{background:var(--wa);color:#fff;--lo:rgba(0,40,25,.35);--hi:rgba(255,255,255,.3)}
 .btn svg{width:22px;height:22px;flex:none}
 .onda{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:onda .6s var(--suave) forwards;pointer-events:none}
 @keyframes onda{to{transform:scale(1);opacity:0}}
@@ -75,7 +75,7 @@ header.compacto{padding:8px 0}
 .buscador svg{position:absolute;left:14px;top:13px;width:22px;height:22px;color:var(--soft);transition:transform .4s var(--muelle)}
 .buscador input:focus + svg{transform:rotate(-15deg) scale(1.15);color:var(--rosa)}
 .fav-cabecera{order:2;position:relative;width:48px;padding:0}
-.fav-cabecera .num{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--sol);color:#3A1E2A;
+.fav-cabecera .num{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--sol);color:#3D2A31;
   font-size:.75rem;font-weight:800;display:grid;place-items:center;padding:0 5px;box-shadow:0 4px 8px -3px var(--sd)}
 .fav-cabecera[aria-pressed=true]{background:var(--rosa-fondo);color:#fff}
 .salto{animation:salto .5s var(--muelle)}
@@ -120,7 +120,7 @@ header.compacto{padding:8px 0}
 .chip:hover{transform:translateY(-2px)}
 .chip:active{transform:scale(.93)}
 .chip i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 -2px 3px rgba(0,0,0,.2)}
-.chip[aria-pressed=true]{background:var(--rosa-fondo);color:#fff;box-shadow:inset 0 6px 12px rgba(90,0,30,.4),inset 0 -3px 6px rgba(255,255,255,.3);transform:translateY(2px)}
+.chip[aria-pressed=true]{background:var(--rosa-fondo);color:#fff;box-shadow:inset 0 6px 12px rgba(110,30,60,.4),inset 0 -3px 6px rgba(255,255,255,.3);transform:translateY(2px)}
 .rejilla{display:grid;gap:clamp(14px,2vw,24px);grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 @media(max-width:560px){.rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -134,7 +134,7 @@ header.compacto{padding:8px 0}
 .ver:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
 .ver:active .marco{transform:scale(.96,.94)}
 .marco{position:relative;aspect-ratio:1;border-radius:22px;background:var(--f);display:grid;place-items:center;overflow:hidden;
-  box-shadow:inset 0 -8px 16px rgba(120,40,30,.12),inset 0 8px 14px rgba(255,255,255,.6);transition:transform .35s var(--muelle)}
+  box-shadow:inset 0 -8px 16px rgba(150,80,100,.12),inset 0 8px 14px rgba(255,255,255,.6);transition:transform .35s var(--muelle)}
 .marco svg{width:82%;transition:transform .6s var(--muelle)}
 .tarjeta:hover .marco svg{transform:scale(1.07) rotate(-4deg)}
 .datos{padding:12px 8px 6px;display:grid;gap:2px}
@@ -142,15 +142,15 @@ header.compacto{padding:8px 0}
 .nombre{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.12rem;line-height:1.15}
 .desc{color:var(--soft);font-size:.92rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .precio{font-family:Fredoka,sans-serif;font-weight:700;font-size:1.3rem;color:var(--ink);margin-top:4px}
-.sello{position:absolute;top:18px;left:18px;z-index:1;background:var(--sol);color:#3A1E2A;font-weight:800;font-size:.78rem;padding:.25rem .7rem;border-radius:999px;
-  box-shadow:0 6px 10px -4px rgba(150,90,0,.5),inset 0 -3px 5px rgba(160,90,0,.25),inset 0 3px 5px rgba(255,255,255,.6);animation:latido 2.6s ease-in-out infinite}
+.sello{position:absolute;top:18px;left:18px;z-index:1;background:var(--sol);color:#3D2A31;font-weight:800;font-size:.78rem;padding:.25rem .7rem;border-radius:999px;
+  box-shadow:0 6px 10px -4px rgba(150,80,100,.35),inset 0 -3px 5px rgba(160,90,110,.2),inset 0 3px 5px rgba(255,255,255,.6);animation:latido 2.6s ease-in-out infinite}
 @keyframes latido{50%{transform:rotate(-4deg) scale(1.06)}}
 .corazon{position:absolute;top:16px;right:16px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--clay);color:var(--soft);
   box-shadow:0 8px 14px -6px var(--sd),inset 0 -3px 6px var(--lo),inset 0 3px 6px var(--hi);transition:transform .35s var(--muelle),color .2s}
 .corazon:hover{transform:scale(1.1)}
 .corazon:active{transform:scale(.85)}
 .corazon svg{width:22px;height:22px}
-.corazon[aria-pressed=true]{color:#E23E6F}
+.corazon[aria-pressed=true]{color:#C2506F}
 .corazon[aria-pressed=true] path{fill:currentColor}
 .chispa{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:chispa .7s var(--suave) forwards}
 @keyframes chispa{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--x),var(--y)) scale(0);opacity:.2}}
@@ -172,7 +172,7 @@ header.compacto{padding:8px 0}
 .aviso p{margin:0 0 8px;color:var(--soft);max-width:42ch}
 
 /* Ficha de producto */
-.velo{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(58,30,42,.45);animation:velo .3s ease both}
+.velo{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(61,42,49,.38);animation:velo .3s ease both}
 @keyframes velo{from{opacity:0}}
 .ficha{position:relative;width:min(920px,100%);max-height:min(92vh,100%);overflow:auto;display:grid;gap:20px;padding:18px;
   grid-template-columns:minmax(0,1fr);animation:abrir .55s var(--muelle) both;overscroll-behavior:contain}
@@ -206,7 +206,7 @@ header.compacto{padding:8px 0}
 .contador output.salto{display:inline-block}
 .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .botones .btn--wa{flex:1 1 220px}
-.corazon-ficha[aria-pressed=true]{color:#E23E6F}
+.corazon-ficha[aria-pressed=true]{color:#C2506F}
 .corazon-ficha[aria-pressed=true] path{fill:currentColor}
 
 /* Avisos flotantes y panel de prueba */
@@ -219,7 +219,7 @@ header.compacto{padding:8px 0}
 .panel{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;max-width:calc(100% - 24px);overflow-x:auto;border-radius:999px}
 .panel span{font-size:.85rem;font-weight:800;color:var(--soft);white-space:nowrap}
 .panel button{flex:none;border:0;min-height:40px;padding:0 .9rem;border-radius:999px;font-weight:800;font-size:.9rem;background:transparent;transition:background .25s,color .25s}
-.panel button[aria-pressed=true]{background:var(--rosa-fondo);color:#fff;box-shadow:inset 0 4px 8px rgba(90,0,30,.4)}
+.panel button[aria-pressed=true]{background:var(--rosa-fondo);color:#fff;box-shadow:inset 0 4px 8px rgba(110,30,60,.4)}
 
 footer{margin-top:clamp(40px,6vw,72px);padding:28px 0;background:var(--bg2)}
 footer .envoltura{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--soft);font-weight:600}
@@ -236,7 +236,7 @@ footer b{color:var(--ink);font-family:Fredoka,sans-serif;font-weight:600;font-si
   <div class="envoltura">
     <div class="barra clay">
       <a class="marca" href="#inicio" aria-label="Creaciones Gael, inicio">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#FF7A9C"><circle cx="32" cy="15" r="12"/><circle cx="48" cy="27" r="12"/><circle cx="42" cy="46" r="12"/><circle cx="22" cy="46" r="12"/><circle cx="16" cy="27" r="12"/></g><circle cx="32" cy="33" r="10" fill="#FFC93C"/><circle cx="28" cy="29" r="3" fill="#fff" opacity=".7"/></svg>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#F4B6C8"><circle cx="32" cy="15" r="12"/><circle cx="48" cy="27" r="12"/><circle cx="42" cy="46" r="12"/><circle cx="22" cy="46" r="12"/><circle cx="16" cy="27" r="12"/></g><circle cx="32" cy="33" r="10" fill="#F3D2B3"/><circle cx="28" cy="29" r="3" fill="#fff" opacity=".7"/></svg>
         <span><b>Creaciones Gael</b><small>Manualidades en fomix</small></span>
       </a>
       <label class="buscador">
@@ -325,121 +325,121 @@ function dibujo(tipo, color){
     defs.push(`<radialGradient id="${id}" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="${mezcla(c,'#ffffff',.5)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${mezcla(c,'#000000',.25)}"/></radialGradient>`);
     return `url(#${id})`; };
   const cuerpo = DIBUJOS[tipo](g, color);
-  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${defs.join('')}</defs><ellipse cx="100" cy="188" rx="62" ry="8" fill="rgba(90,30,20,.14)"/>${cuerpo}</svg>`;
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${defs.join('')}</defs><ellipse cx="100" cy="188" rx="62" ry="8" fill="rgba(120,60,80,.14)"/>${cuerpo}</svg>`;
 }
 const brillo = (x,y,rx,ry,r=0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".55" transform="rotate(${r} ${x} ${y})"/>`;
 const estrella = (cx,cy,R,r) => Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;return `${(cx+d*Math.cos(a)).toFixed(1)},${(cy+d*Math.sin(a)).toFixed(1)}`}).join(' ');
-const florecita = (g,x,y,s,c) => [0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-s}" rx="${s*.62}" ry="${s*.85}" fill="${g(c)}" transform="rotate(${a} ${x} ${y})"/>`).join('') + `<circle cx="${x}" cy="${y}" r="${s*.55}" fill="${g('#FFC93C')}"/>`;
-const VERDE = '#3BB273';
+const florecita = (g,x,y,s,c) => [0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-s}" rx="${s*.62}" ry="${s*.85}" fill="${g(c)}" transform="rotate(${a} ${x} ${y})"/>`).join('') + `<circle cx="${x}" cy="${y}" r="${s*.55}" fill="${g('#F3D2B3')}"/>`;
+const VERDE = '#9CC3A9';
 
 const DIBUJOS = {
   flor:(g,c)=>`<path d="M100 120 C98 150 104 165 100 186" stroke="${mezcla(VERDE,'#000000',.1)}" stroke-width="11" stroke-linecap="round" fill="none"/>
     <ellipse cx="128" cy="160" rx="26" ry="11" fill="${g(VERDE)}" transform="rotate(-30 128 160)"/>
     <ellipse cx="74" cy="150" rx="22" ry="10" fill="${g(VERDE)}" transform="rotate(30 74 150)"/>
     ${[0,60,120,180,240,300].map(a=>`<ellipse cx="100" cy="58" rx="26" ry="36" fill="${g(c)}" transform="rotate(${a} 100 92)"/>`).join('')}
-    <circle cx="100" cy="92" r="24" fill="${g('#FFC93C')}"/>${brillo(92,84,8,5,-30)}`,
-  rosa:(g,c)=>`<rect x="40" y="110" width="120" height="74" rx="18" fill="${g('#8ECAE6')}"/><rect x="34" y="100" width="132" height="24" rx="12" fill="${g('#6BB5DA')}"/>
+    <circle cx="100" cy="92" r="24" fill="${g('#F3D2B3')}"/>${brillo(92,84,8,5,-30)}`,
+  rosa:(g,c)=>`<rect x="40" y="110" width="120" height="74" rx="18" fill="${g('#EBD9CC')}"/><rect x="34" y="100" width="132" height="24" rx="12" fill="${g('#DFC8BA')}"/>
     <ellipse cx="62" cy="96" rx="20" ry="9" fill="${g(VERDE)}" transform="rotate(-25 62 96)"/><ellipse cx="138" cy="96" rx="20" ry="9" fill="${g(VERDE)}" transform="rotate(25 138 96)"/>
     <circle cx="100" cy="72" r="40" fill="${g(c)}"/>
     <path d="M100 52c14 0 22 10 18 20s-18 12-24 4 2-16 10-12" stroke="${mezcla(c,'#000000',.28)}" stroke-width="5" fill="none" stroke-linecap="round"/>
     <path d="M70 70c2 18 16 28 32 28" stroke="${mezcla(c,'#000000',.22)}" stroke-width="5" fill="none" stroke-linecap="round"/>${brillo(84,52,10,6,-30)}`,
   unicornio:(g,c)=>`<rect x="48" y="138" width="104" height="44" rx="16" fill="${g(c)}"/>
-    <path d="M86 50 L104 4 L114 54 Z" fill="${g('#FFC93C')}"/>
-    <circle cx="68" cy="66" r="20" fill="${g('#FF7A9C')}"/><circle cx="60" cy="96" r="18" fill="${g('#A68BFF')}"/><circle cx="64" cy="124" r="16" fill="${g('#5CC8E8')}"/>
-    <ellipse cx="108" cy="96" rx="48" ry="46" fill="${g('#FFF8F3')}"/>
-    <ellipse cx="80" cy="54" rx="10" ry="18" fill="${g('#FFF8F3')}" transform="rotate(-20 80 54)"/>
-    <path d="M92 98q8 8 16 0M124 98q8 8 16 0" stroke="#3A1E2A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-    <circle cx="94" cy="116" r="8" fill="#FF9DB5" opacity=".8"/><circle cx="138" cy="116" r="8" fill="#FF9DB5" opacity=".8"/>${brillo(96,70,14,7,-20)}`,
+    <path d="M86 50 L104 4 L114 54 Z" fill="${g('#F3D2B3')}"/>
+    <circle cx="68" cy="66" r="20" fill="${g('#F4B6C8')}"/><circle cx="60" cy="96" r="18" fill="${g('#CFA3B8')}"/><circle cx="64" cy="124" r="16" fill="${g('#EBD9CC')}"/>
+    <ellipse cx="108" cy="96" rx="48" ry="46" fill="${g('#FFF8FA')}"/>
+    <ellipse cx="80" cy="54" rx="10" ry="18" fill="${g('#FFF8FA')}" transform="rotate(-20 80 54)"/>
+    <path d="M92 98q8 8 16 0M124 98q8 8 16 0" stroke="#3D2A31" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <circle cx="94" cy="116" r="8" fill="#F4B6C8" opacity=".8"/><circle cx="138" cy="116" r="8" fill="#F4B6C8" opacity=".8"/>${brillo(96,70,14,7,-20)}`,
   caja:(g,c)=>`<rect x="40" y="86" width="120" height="96" rx="16" fill="${g(c)}"/>
     <rect x="30" y="68" width="140" height="34" rx="14" fill="${g(mezcla(c,'#ffffff',.15))}"/>
-    <rect x="90" y="68" width="20" height="114" rx="6" fill="${g('#FF5C8A')}"/>
-    <ellipse cx="78" cy="52" rx="26" ry="16" fill="${g('#FF5C8A')}" transform="rotate(-25 78 52)"/><ellipse cx="122" cy="52" rx="26" ry="16" fill="${g('#FF5C8A')}" transform="rotate(25 122 52)"/>
-    <circle cx="100" cy="64" r="13" fill="${g('#E23E6F')}"/>${brillo(58,82,14,5)}`,
+    <rect x="90" y="68" width="20" height="114" rx="6" fill="${g('#E3A1B4')}"/>
+    <ellipse cx="78" cy="52" rx="26" ry="16" fill="${g('#E3A1B4')}" transform="rotate(-25 78 52)"/><ellipse cx="122" cy="52" rx="26" ry="16" fill="${g('#E3A1B4')}" transform="rotate(25 122 52)"/>
+    <circle cx="100" cy="64" r="13" fill="${g('#C2506F')}"/>${brillo(58,82,14,5)}`,
   letras:(g,c)=>`<text x="58" y="168" font-family="Fredoka, sans-serif" font-weight="700" font-size="150" text-anchor="middle" fill="${g(c)}" transform="rotate(-8 58 120)">G</text>
-    <text x="142" y="172" font-family="Fredoka, sans-serif" font-weight="700" font-size="130" text-anchor="middle" fill="${g('#FFB703')}" transform="rotate(8 142 120)">A</text>
-    ${florecita(g,52,54,11,'#FF7A9C')}${florecita(g,158,60,9,'#A68BFF')}`,
+    <text x="142" y="172" font-family="Fredoka, sans-serif" font-weight="700" font-size="130" text-anchor="middle" fill="${g('#E8CFC2')}" transform="rotate(8 142 120)">A</text>
+    ${florecita(g,52,54,11,'#F4B6C8')}${florecita(g,158,60,9,'#CFA3B8')}`,
   llavero:(g,c)=>`<circle cx="100" cy="26" r="16" fill="none" stroke="#B9A9AF" stroke-width="6"/>
     <path d="M100 42v22" stroke="#B9A9AF" stroke-width="5" stroke-dasharray="5 4"/>
     <circle cx="62" cy="80" r="20" fill="${g(c)}"/><circle cx="138" cy="80" r="20" fill="${g(c)}"/>
-    <circle cx="62" cy="80" r="9" fill="${g('#FFD6C9')}"/><circle cx="138" cy="80" r="9" fill="${g('#FFD6C9')}"/>
-    <circle cx="100" cy="120" r="56" fill="${g(c)}"/><ellipse cx="100" cy="140" rx="28" ry="22" fill="${g('#FFE7D9')}"/>
-    <ellipse cx="100" cy="130" rx="10" ry="7" fill="#3A1E2A"/><circle cx="78" cy="108" r="6" fill="#3A1E2A"/><circle cx="122" cy="108" r="6" fill="#3A1E2A"/>
-    <path d="M92 146q8 7 16 0" stroke="#3A1E2A" stroke-width="4" fill="none" stroke-linecap="round"/>${brillo(80,90,14,7,-30)}`,
+    <circle cx="62" cy="80" r="9" fill="${g('#F7C9D6')}"/><circle cx="138" cy="80" r="9" fill="${g('#F7C9D6')}"/>
+    <circle cx="100" cy="120" r="56" fill="${g(c)}"/><ellipse cx="100" cy="140" rx="28" ry="22" fill="${g('#FBE6EC')}"/>
+    <ellipse cx="100" cy="130" rx="10" ry="7" fill="#3D2A31"/><circle cx="78" cy="108" r="6" fill="#3D2A31"/><circle cx="122" cy="108" r="6" fill="#3D2A31"/>
+    <path d="M92 146q8 7 16 0" stroke="#3D2A31" stroke-width="4" fill="none" stroke-linecap="round"/>${brillo(80,90,14,7,-30)}`,
   topper:(g,c)=>`<rect x="96" y="110" width="8" height="76" rx="4" fill="${g('#E9D8C8')}"/>
-    <polygon points="${estrella(100,64,54,24)}" fill="${g('#FFC93C')}" stroke-linejoin="round"/>
+    <polygon points="${estrella(100,64,54,24)}" fill="${g('#F3D2B3')}" stroke-linejoin="round"/>
     <rect x="34" y="118" width="132" height="40" rx="18" fill="${g(c)}"/>
     <text x="100" y="146" font-family="Fredoka, sans-serif" font-weight="600" font-size="22" text-anchor="middle" fill="#fff">¡Feliz día!</text>${brillo(86,48,10,6,-30)}`,
   corona:(g,c)=>`<circle cx="100" cy="98" r="62" fill="none" stroke="${mezcla(VERDE,'#000000',.1)}" stroke-width="16"/>
-    ${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,x=100+62*Math.cos(a),y=98+62*Math.sin(a);return i%2?`<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="${g(VERDE)}" transform="rotate(${i*45+90} ${x} ${y})"/>`:florecita(g,x,y,13,[c,'#FFB703',c,'#A68BFF'][i/2])}).join('')}
-    <path d="M86 160l-10 26M114 160l10 26" stroke="#FF5C8A" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="160" r="10" fill="${g('#FF5C8A')}"/>`,
+    ${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,x=100+62*Math.cos(a),y=98+62*Math.sin(a);return i%2?`<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="${g(VERDE)}" transform="rotate(${i*45+90} ${x} ${y})"/>`:florecita(g,x,y,13,[c,'#E8CFC2',c,'#CFA3B8'][i/2])}).join('')}
+    <path d="M86 160l-10 26M114 160l10 26" stroke="#E3A1B4" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="160" r="10" fill="${g('#E3A1B4')}"/>`,
   marcapaginas:(g,c)=>`<g transform="rotate(-10 100 100)"><rect x="66" y="30" width="68" height="150" rx="16" fill="${g(c)}"/>
-    <path d="M100 74s-22-13-22-28a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 15-22 28-22 28Z" fill="${g('#FF5C8A')}"/>
-    <circle cx="100" cy="18" r="7" fill="${g('#FFC93C')}"/><path d="M100 24v10" stroke="#FFC93C" stroke-width="4"/>
+    <path d="M100 74s-22-13-22-28a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 15-22 28-22 28Z" fill="${g('#E3A1B4')}"/>
+    <circle cx="100" cy="18" r="7" fill="${g('#F3D2B3')}"/><path d="M100 24v10" stroke="#F3D2B3" stroke-width="4"/>
     <path d="M80 110h40M80 126h40M80 142h28" stroke="${mezcla(c,'#ffffff',.5)}" stroke-width="5" stroke-linecap="round"/>${brillo(82,50,6,14)}</g>`,
-  buho:(g,c)=>`<rect x="70" y="16" width="16" height="70" rx="4" fill="${g('#5CC8E8')}"/><polygon points="70,16 78,2 86,16" fill="#F3D9B1"/>
-    <rect x="114" y="8" width="16" height="78" rx="4" fill="${g('#FF7A9C')}"/><polygon points="114,8 122,-6 130,8" fill="#F3D9B1"/>
+  buho:(g,c)=>`<rect x="70" y="16" width="16" height="70" rx="4" fill="${g('#EBD9CC')}"/><polygon points="70,16 78,2 86,16" fill="#F3D2B3"/>
+    <rect x="114" y="8" width="16" height="78" rx="4" fill="${g('#F4B6C8')}"/><polygon points="114,8 122,-6 130,8" fill="#F3D2B3"/>
     <rect x="46" y="60" width="108" height="124" rx="28" fill="${g(c)}"/>
     <path d="M46 84 L62 52 L78 72 Z M154 84 L138 52 L122 72 Z" fill="${g(c)}"/>
     <circle cx="78" cy="104" r="22" fill="${g('#FFFFFF')}"/><circle cx="122" cy="104" r="22" fill="${g('#FFFFFF')}"/>
-    <circle cx="82" cy="106" r="10" fill="#3A1E2A"/><circle cx="118" cy="106" r="10" fill="#3A1E2A"/><circle cx="85" cy="102" r="3" fill="#fff"/><circle cx="121" cy="102" r="3" fill="#fff"/>
-    <polygon points="92,126 108,126 100,140" fill="${g('#FFB703')}"/>
+    <circle cx="82" cy="106" r="10" fill="#3D2A31"/><circle cx="118" cy="106" r="10" fill="#3D2A31"/><circle cx="85" cy="102" r="3" fill="#fff"/><circle cx="121" cy="102" r="3" fill="#fff"/>
+    <polygon points="92,126 108,126 100,140" fill="${g('#E8CFC2')}"/>
     <ellipse cx="100" cy="162" rx="30" ry="16" fill="${g(mezcla(c,'#ffffff',.4))}"/>${brillo(62,80,6,14)}`,
-  sobre:(g,c)=>`<rect x="26" y="56" width="148" height="110" rx="16" fill="${g('#FFF8F3')}"/>
-    <path d="M30 64l70 54 70-54" stroke="${mezcla('#FFF8F3','#000000',.12)}" stroke-width="6" fill="none" stroke-linejoin="round"/>
-    <circle cx="100" cy="114" r="20" fill="${g(c)}"/>${florecita(g,152,60,14,c)}${florecita(g,46,152,10,'#FFB703')}`,
+  sobre:(g,c)=>`<rect x="26" y="56" width="148" height="110" rx="16" fill="${g('#FFF8FA')}"/>
+    <path d="M30 64l70 54 70-54" stroke="${mezcla('#FFF8FA','#000000',.12)}" stroke-width="6" fill="none" stroke-linejoin="round"/>
+    <circle cx="100" cy="114" r="20" fill="${g(c)}"/>${florecita(g,152,60,14,c)}${florecita(g,46,152,10,'#E8CFC2')}`,
   nube:(g,c)=>`<g>${[[70,110,34],[104,92,42],[140,112,32],[100,126,36]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${g(c)}"/>`).join('')}</g>
-    <circle cx="88" cy="112" r="5" fill="#3A1E2A"/><circle cx="118" cy="112" r="5" fill="#3A1E2A"/><path d="M96 124q7 6 14 0" stroke="#3A1E2A" stroke-width="4" fill="none" stroke-linecap="round"/>${brillo(90,70,14,7,-20)}`,
+    <circle cx="88" cy="112" r="5" fill="#3D2A31"/><circle cx="118" cy="112" r="5" fill="#3D2A31"/><path d="M96 124q7 6 14 0" stroke="#3D2A31" stroke-width="4" fill="none" stroke-linecap="round"/>${brillo(90,70,14,7,-20)}`,
   corazon:(g,c)=>`<path d="M100 172S30 128 30 78a34 34 0 0 1 70-14 34 34 0 0 1 70 14c0 50-70 94-70 94Z" fill="${g(c)}"/>${brillo(62,66,14,8,-35)}`,
   estrella:(g,c)=>`<polygon points="${estrella(100,104,84,38)}" fill="${g(c)}" stroke="${g(c)}" stroke-width="14" stroke-linejoin="round"/>${brillo(80,80,10,6,-30)}`
 };
 
 /* ---------- Datos de ejemplo ---------- */
 const CATS = [
-  {slug:'', nombre:'Todo', c:'#FF7A9C'},
-  {slug:'flores', nombre:'Flores', c:'#FF7A9C'},
-  {slug:'fiestas', nombre:'Fiestas', c:'#FFB703'},
-  {slug:'regalos', nombre:'Regalos', c:'#5CC8E8'},
-  {slug:'decoracion', nombre:'Decoración', c:'#3BB273'},
-  {slug:'escolar', nombre:'Escolar', c:'#A68BFF'}
+  {slug:'', nombre:'Todo', c:'#F4B6C8'},
+  {slug:'flores', nombre:'Flores', c:'#F4B6C8'},
+  {slug:'fiestas', nombre:'Fiestas', c:'#E8CFC2'},
+  {slug:'regalos', nombre:'Regalos', c:'#EBD9CC'},
+  {slug:'decoracion', nombre:'Decoración', c:'#9CC3A9'},
+  {slug:'escolar', nombre:'Escolar', c:'#CFA3B8'}
 ];
 const PRODUCTOS = [
-  {id:'flor-gigante', nombre:'Flor gigante', cat:'flores', precio:12, arte:'flor', fondo:'#FFE3EA', destacado:true, stock:'disponible',
+  {id:'flor-gigante', nombre:'Flor gigante', cat:'flores', precio:12, arte:'flor', fondo:'#FBE6EC', destacado:true, stock:'disponible',
    desc:'Flor de unos 60 cm para salas, bodas y quinceañeras. Pétalos moldeados con calor y pintados a mano.',
-   colores:[['Rosado','#FF7A9C'],['Naranja','#FF9F43'],['Lila','#A68BFF']]},
-  {id:'corona-puerta', nombre:'Corona de flores para puerta', cat:'decoracion', precio:15, arte:'corona', fondo:'#E3F5EA', destacado:true, stock:'pedido',
+   colores:[['Rosa pastel','#F4B6C8'],['Nude','#E8CFC2'],['Malva','#CFA3B8']]},
+  {id:'corona-puerta', nombre:'Corona de flores para puerta', cat:'decoracion', precio:15, arte:'corona', fondo:'#F7EEE9', destacado:true, stock:'pedido',
    desc:'Corona de 35 cm con flores de fomix y lazo. Se puede personalizar con el nombre de la familia.',
-   colores:[['Rosado','#FF7A9C'],['Rojo','#E8484F'],['Celeste','#5CC8E8']]},
-  {id:'centro-unicornio', nombre:'Centro de mesa unicornio', cat:'fiestas', precio:8.5, arte:'unicornio', fondo:'#F1EBFF', stock:'disponible',
+   colores:[['Rosa pastel','#F4B6C8'],['Rosa viejo','#C98A9C'],['Blanco perla','#F6EEEA']]},
+  {id:'centro-unicornio', nombre:'Centro de mesa unicornio', cat:'fiestas', precio:8.5, arte:'unicornio', fondo:'#FBE6EC', stock:'disponible',
    desc:'Para cumpleaños infantiles. Lleva base firme y se arma en minutos.',
-   colores:[['Lila','#A68BFF'],['Rosado','#FF7A9C'],['Celeste','#5CC8E8']]},
-  {id:'caja-regalo', nombre:'Caja de regalo con lazo', cat:'regalos', precio:6, arte:'caja', fondo:'#E2F4FB', stock:'disponible',
+   colores:[['Malva','#CFA3B8'],['Rosa pastel','#F4B6C8'],['Blanco perla','#F6EEEA']]},
+  {id:'caja-regalo', nombre:'Caja de regalo con lazo', cat:'regalos', precio:6, arte:'caja', fondo:'#F7EEE9', stock:'disponible',
    desc:'Caja de 15 × 15 cm forrada en fomix escarchado, ideal para dulces o detalles.',
-   colores:[['Celeste','#5CC8E8'],['Menta','#3BB273'],['Amarillo','#FFB703']]},
-  {id:'toppers-pastel', nombre:'Toppers para pastel', cat:'fiestas', precio:5, arte:'topper', fondo:'#FFF4D6', stock:'disponible',
+   colores:[['Blanco perla','#F6EEEA'],['Rosa palo','#E3A1B4'],['Nude','#E8CFC2']]},
+  {id:'toppers-pastel', nombre:'Toppers para pastel', cat:'fiestas', precio:5, arte:'topper', fondo:'#FBE6EC', stock:'disponible',
    desc:'Juego de estrella y cartel con el mensaje que elijas. Palito de madera incluido.',
-   colores:[['Rosado','#FF5C8A'],['Celeste','#3FA9D8'],['Verde','#2E9F62']]},
-  {id:'letras-decorativas', nombre:'Letras decorativas', cat:'decoracion', precio:3, arte:'letras', fondo:'#FFEBDD', stock:'pedido',
+   colores:[['Rosa palo','#E3A1B4'],['Rosa pastel','#F4B6C8'],['Blanco perla','#F6EEEA']]},
+  {id:'letras-decorativas', nombre:'Letras decorativas', cat:'decoracion', precio:3, arte:'letras', fondo:'#F7EEE9', stock:'pedido',
    desc:'Letras de 20 cm con flores pequeñas. El precio es por letra: arma nombres o iniciales.',
-   colores:[['Rosado','#FF7A9C'],['Celeste','#5CC8E8'],['Lila','#A68BFF']]},
-  {id:'llavero-osito', nombre:'Llavero de osito', cat:'regalos', precio:2.5, arte:'llavero', fondo:'#FDEBDD', stock:'disponible',
+   colores:[['Rosa pastel','#F4B6C8'],['Blanco perla','#F6EEEA'],['Malva','#CFA3B8']]},
+  {id:'llavero-osito', nombre:'Llavero de osito', cat:'regalos', precio:2.5, arte:'llavero', fondo:'#FBE6EC', stock:'disponible',
    desc:'Llavero pequeño y resistente. Perfecto como recuerdo para fiestas.',
-   colores:[['Café','#C98A5B'],['Panda','#8C8C99'],['Rosado','#FF9DB5']]},
-  {id:'portalapices-buho', nombre:'Portalápices búho', cat:'escolar', precio:4, arte:'buho', fondo:'#EAF0FF', stock:'disponible',
+   colores:[['Nude','#E8CFC2'],['Gris perla','#D9CFCC'],['Rosa pastel','#F4B6C8']]},
+  {id:'portalapices-buho', nombre:'Portalápices búho', cat:'escolar', precio:4, arte:'buho', fondo:'#F7EEE9', stock:'disponible',
    desc:'Organizador de escritorio hecho con tubo reciclado y fomix. Entran unos 10 lápices.',
-   colores:[['Lila','#A68BFF'],['Naranja','#FF9F43'],['Verde','#3BB273']]},
-  {id:'marcapaginas', nombre:'Separador de libros', cat:'escolar', precio:1.5, arte:'marcapaginas', fondo:'#E8F7F0', stock:'disponible',
+   colores:[['Malva','#CFA3B8'],['Nude','#E8CFC2'],['Rosa palo','#E3A1B4']]},
+  {id:'marcapaginas', nombre:'Separador de libros', cat:'escolar', precio:1.5, arte:'marcapaginas', fondo:'#FBE6EC', stock:'disponible',
    desc:'Separador con corazón en relieve. Se puede poner el nombre del estudiante.',
-   colores:[['Menta','#3BB273'],['Celeste','#5CC8E8'],['Amarillo','#FFB703']]},
-  {id:'rosa-en-caja', nombre:'Rosa en cajita', cat:'flores', precio:3.5, arte:'rosa', fondo:'#FFE6EC', stock:'disponible',
+   colores:[['Rosa palo','#E3A1B4'],['Blanco perla','#F6EEEA'],['Nude','#E8CFC2']]},
+  {id:'rosa-en-caja', nombre:'Rosa en cajita', cat:'flores', precio:3.5, arte:'rosa', fondo:'#F7EEE9', stock:'disponible',
    desc:'Una rosa de fomix en su cajita, lista para regalar en el Día de la Madre o San Valentín.',
-   colores:[['Rojo','#E8484F'],['Rosado','#FF7A9C'],['Blanco','#F4EDEA']]},
-  {id:'invitaciones', nombre:'Invitaciones con flor', cat:'fiestas', precio:1.25, arte:'sobre', fondo:'#FFF0E6', stock:'pedido',
+   colores:[['Rosa viejo','#C98A9C'],['Rosa pastel','#F4B6C8'],['Blanco perla','#F6EEEA']]},
+  {id:'invitaciones', nombre:'Invitaciones con flor', cat:'fiestas', precio:1.25, arte:'sobre', fondo:'#FBE6EC', stock:'pedido',
    desc:'Sobre con flor de fomix y tarjeta impresa con los datos de tu evento. Precio por unidad.',
-   colores:[['Rosado','#FF7A9C'],['Lila','#A68BFF'],['Celeste','#5CC8E8']]}
+   colores:[['Rosa pastel','#F4B6C8'],['Malva','#CFA3B8'],['Blanco perla','#F6EEEA']]}
 ];
 const plata = new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD'});
 const nombreCat = s => CATS.find(c=>c.slug===s)?.nombre || '';
-const colorCat = s => CATS.find(c=>c.slug===s)?.c || '#FF7A9C';
+const colorCat = s => CATS.find(c=>c.slug===s)?.c || '#F4B6C8';
 const sinTildes = t => t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
 /* ---------- Estado ---------- */
@@ -450,12 +450,12 @@ const est = { cat:'', q:'', soloFav:false, modo:'cargando' };
 
 /* ---------- Escena de la portada ---------- */
 const PIEZAS = [
-  {a:'flor',c:'#FF7A9C',x:'8%',y:'14%',t:'38%',d:'6s'},
+  {a:'flor',c:'#F4B6C8',x:'8%',y:'14%',t:'38%',d:'6s'},
   {a:'nube',c:'#FFFFFF',x:'52%',y:'4%',t:'30%',d:'7.5s',dl:'-2s'},
-  {a:'estrella',c:'#FFC93C',x:'62%',y:'40%',t:'30%',d:'5.5s',dl:'-1s'},
-  {a:'corazon',c:'#E23E6F',x:'40%',y:'58%',t:'24%',d:'6.5s',dl:'-3s'},
-  {a:'buho',c:'#A68BFF',x:'4%',y:'58%',t:'26%',d:'8s',dl:'-4s'},
-  {a:'caja',c:'#5CC8E8',x:'76%',y:'8%',t:'20%',d:'7s',dl:'-1.5s'}
+  {a:'estrella',c:'#F3D2B3',x:'62%',y:'40%',t:'30%',d:'5.5s',dl:'-1s'},
+  {a:'corazon',c:'#C2506F',x:'40%',y:'58%',t:'24%',d:'6.5s',dl:'-3s'},
+  {a:'buho',c:'#CFA3B8',x:'4%',y:'58%',t:'26%',d:'8s',dl:'-4s'},
+  {a:'caja',c:'#EBD9CC',x:'76%',y:'8%',t:'20%',d:'7s',dl:'-1.5s'}
 ];
 const escena = $('#escena');
 escena.innerHTML = PIEZAS.map((p,i)=>`<div class="pieza" style="left:${p.x};top:${p.y};--t:${p.t};--d:${p.d};--dl:${p.dl||'0s'}"><div data-p="${i+1}">${dibujo(p.a,p.c)}</div></div>`).join('');
@@ -521,7 +521,7 @@ function contarFavs(saltar){
 }
 function chispas(boton){
   if (reducir.matches) return;
-  const cols = ['#FF5C8A','#FFC93C','#5CC8E8','#A68BFF'];
+  const cols = ['#E3A1B4','#F3D2B3','#EBD9CC','#CFA3B8'];
   for (let i = 0; i < 8; i++){
     const s = document.createElement('span'); s.className = 'chispa';
     const a = i * Math.PI / 4;
@@ -579,14 +579,14 @@ function pintar(){
   const conteo = $('#conteo');
   if (est.modo === 'cargando'){
     conteo.textContent = 'Cargando…';
-    zona.innerHTML = `<div class="cargador" role="status"><span class="bolitas" aria-hidden="true"><i style="--c:#FF7A9C"></i><i style="--c:#FFC93C"></i><i style="--c:#5CC8E8"></i></span><span id="frase">${FRASES[0]}</span></div>
+    zona.innerHTML = `<div class="cargador" role="status"><span class="bolitas" aria-hidden="true"><i style="--c:#F4B6C8"></i><i style="--c:#F3D2B3"></i><i style="--c:#EBD9CC"></i></span><span id="frase">${FRASES[0]}</span></div>
       <div class="rejilla">${Array.from({length:6}, (_,i) => esqueleto(i)).join('')}</div>`;
     reloj = setInterval(() => { const el = $('#frase'); if (el) el.textContent = FRASES[++frase % FRASES.length]; }, 1100);
     return;
   }
   if (est.modo === 'error'){
     conteo.textContent = '';
-    zona.innerHTML = `<div class="aviso clay" role="alert">${dibujo('nube','#B8C4D6')}<h3>No pudimos cargar el catálogo</h3><p>Revisa tu conexión a internet e inténtalo otra vez.</p><button type="button" class="btn btn--rosa" data-accion="reintentar">Reintentar</button></div>`;
+    zona.innerHTML = `<div class="aviso clay" role="alert">${dibujo('nube','#D9CFCC')}<h3>No pudimos cargar el catálogo</h3><p>Revisa tu conexión a internet e inténtalo otra vez.</p><button type="button" class="btn btn--rosa" data-accion="reintentar">Reintentar</button></div>`;
     return;
   }
   const lista = est.modo === 'vacio' ? [] : filtrados();
@@ -662,7 +662,7 @@ function mostrar(id){
       <h2 id="f-titulo">${p.nombre}</h2>
       <p class="precio">${plata.format(p.precio)}</p>
       <p class="texto">${p.desc}</p>
-      <span class="pastilla"><i style="--c:${p.stock === 'disponible' ? '#3BB273' : '#FFB703'}"></i>${p.stock === 'disponible' ? 'Disponible' : 'Bajo pedido, unos 3 días'}</span>
+      <span class="pastilla"><i style="--c:${p.stock === 'disponible' ? '#9CC3A9' : '#E8CFC2'}"></i>${p.stock === 'disponible' ? 'Disponible' : 'Bajo pedido, unos 3 días'}</span>
       <div class="grupo">
         <span class="etq" id="f-color">Color: <span id="f-color-n">${p.colores[0][0]}</span></span>
         <div class="muestras" role="radiogroup" aria-labelledby="f-color">

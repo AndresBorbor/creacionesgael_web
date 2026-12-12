@@ -13,7 +13,7 @@ interface Props {
   onFavorito: (producto: Producto) => void;
 }
 
-const COLORES_CHISPA = ["#FF5C8A", "#FFC93C", "#5CC8E8", "#A68BFF"];
+const COLORES_CHISPA = ["#E3A1B4", "#F3D2B3", "#EBD9CC", "#CFA3B8"];
 
 export function TarjetaProducto({ producto, indice, favorito, onVer, onFavorito }: Props) {
   const cuerpo = useRef<HTMLDivElement>(null);

@@ -66,14 +66,14 @@ export const IconoWhatsApp = () => (
 
 export const IconoFlor = () => (
   <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-    <g fill="#FF7A9C">
+    <g fill="#F4B6C8">
       <circle cx="32" cy="15" r="12" />
       <circle cx="48" cy="27" r="12" />
       <circle cx="42" cy="46" r="12" />
       <circle cx="22" cy="46" r="12" />
       <circle cx="16" cy="27" r="12" />
     </g>
-    <circle cx="32" cy="33" r="10" fill="#FFC93C" />
+    <circle cx="32" cy="33" r="10" fill="#F3D2B3" />
     <circle cx="28" cy="29" r="3" fill="#fff" opacity=".7" />
   </svg>
 );

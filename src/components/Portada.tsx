@@ -4,11 +4,11 @@ import { Dibujo, type TipoDibujo } from "./Dibujos";
 import { IconoChat, IconoGota, IconoRegalo } from "./Iconos";
 
 const PIEZAS: { tipo: TipoDibujo; color: string; x: string; y: string; t: string; d: string; dl: string }[] = [
-  { tipo: "flor", color: "#FF7A9C", x: "8%", y: "14%", t: "38%", d: "6s", dl: "0s" },
+  { tipo: "flor", color: "#F4B6C8", x: "8%", y: "14%", t: "38%", d: "6s", dl: "0s" },
   { tipo: "nube", color: "#FFFFFF", x: "52%", y: "4%", t: "30%", d: "7.5s", dl: "-2s" },
-  { tipo: "estrella", color: "#FFC93C", x: "62%", y: "40%", t: "30%", d: "5.5s", dl: "-1s" },
-  { tipo: "corazon", color: "#E23E6F", x: "38%", y: "58%", t: "24%", d: "6.5s", dl: "-3s" },
-  { tipo: "caja", color: "#5CC8E8", x: "6%", y: "60%", t: "22%", d: "8s", dl: "-4s" },
+  { tipo: "estrella", color: "#F3D2B3", x: "62%", y: "40%", t: "30%", d: "5.5s", dl: "-1s" },
+  { tipo: "corazon", color: "#C2506F", x: "38%", y: "58%", t: "24%", d: "6.5s", dl: "-3s" },
+  { tipo: "caja", color: "#EBD9CC", x: "6%", y: "60%", t: "22%", d: "8s", dl: "-4s" },
 ];
 
 export function Portada() {

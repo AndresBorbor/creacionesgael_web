@@ -1,19 +1,19 @@
 /* Creaciones Gael: estilo de arcilla (claymorphism) para manualidades en fomix */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffe1d6, #2a1820);
-  --bg2: light-dark(#ffd3c4, #331e28);
-  --clay: light-dark(#fff6f1, #3d2632);
-  --clay2: light-dark(#ffede6, #47303c);
-  --ink: light-dark(#3a1e2a, #fcefea);
-  --soft: light-dark(#76505f, #dcc3cc);
-  --rosa: light-dark(#c92d62, #ff7fa6);
-  --rosa-fondo: light-dark(#c92d62, #e0457a);
-  --sol: #ffc93c;
-  --wa: light-dark(#15784a, #1f9e5e);
-  --sd: light-dark(rgba(176, 84, 60, 0.32), rgba(0, 0, 0, 0.55));
-  --hi: light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
-  --lo: light-dark(rgba(196, 112, 90, 0.28), rgba(0, 0, 0, 0.4));
+  --bg: light-dark(#fbeff2, #2b1f24);
+  --bg2: light-dark(#f5e1e7, #33252b);
+  --clay: light-dark(#fff8fa, #3b2b31);
+  --clay2: light-dark(#f8e9ee, #45333a);
+  --ink: light-dark(#3d2a31, #f8eaee);
+  --soft: light-dark(#6e5560, #d5bcc5);
+  --rosa: light-dark(#a8456a, #f2a7be);
+  --rosa-fondo: #b04d72;
+  --sol: #f7c9d6;
+  --wa: #2e7a57;
+  --sd: light-dark(rgba(150, 80, 100, 0.24), rgba(0, 0, 0, 0.55));
+  --hi: light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.08));
+  --lo: light-dark(rgba(190, 120, 140, 0.22), rgba(0, 0, 0, 0.4));
   --r: 28px;
   --muelle: cubic-bezier(0.34, 1.56, 0.64, 1);
   --suave: cubic-bezier(0.22, 1, 0.36, 1);
@@ -72,8 +72,8 @@ button { cursor: pointer; }
 }
 .btn svg { width: 22px; height: 22px; flex: none; }
 .btn--icono { width: 48px; padding: 0; }
-.btn--rosa { background: var(--rosa-fondo); color: #fff; --lo: rgba(90, 0, 30, 0.35); --hi: rgba(255, 255, 255, 0.35); }
-.btn--wa { background: var(--wa); color: #fff; --lo: rgba(0, 50, 20, 0.35); --hi: rgba(255, 255, 255, 0.3); }
+.btn--rosa { background: var(--rosa-fondo); color: #fff; --lo: rgba(110, 30, 60, 0.35); --hi: rgba(255, 255, 255, 0.35); }
+.btn--wa { background: var(--wa); color: #fff; --lo: rgba(0, 40, 25, 0.35); --hi: rgba(255, 255, 255, 0.3); }
 .salto { animation: salto 0.5s var(--muelle); }
 @keyframes salto { 40% { transform: scale(1.35); } }
 
@@ -110,7 +110,7 @@ button { cursor: pointer; }
   height: 22px;
   border-radius: 11px;
   background: var(--sol);
-  color: #3a1e2a;
+  color: #3D2A31;
   font-size: 0.75rem;
   font-weight: 800;
   display: grid;
@@ -188,7 +188,7 @@ button { cursor: pointer; }
 .chip[aria-pressed="true"] {
   background: var(--rosa-fondo);
   color: #fff;
-  box-shadow: inset 0 6px 12px rgba(90, 0, 30, 0.4), inset 0 -3px 6px rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 6px 12px rgba(110, 30, 60, 0.4), inset 0 -3px 6px rgba(255, 255, 255, 0.3);
   transform: translateY(2px);
 }
 
@@ -219,12 +219,12 @@ button { cursor: pointer; }
   border-radius: 22px;
   overflow: hidden;
   background: var(--clay2);
-  box-shadow: inset 0 -8px 16px rgba(120, 40, 30, 0.12), inset 0 8px 14px rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 -8px 16px rgba(150, 80, 100, 0.12), inset 0 8px 14px rgba(255, 255, 255, 0.5);
   transition: transform 0.35s var(--muelle);
 }
 .foto { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--muelle); }
 .tarjeta:hover .foto { transform: scale(1.06) rotate(-1.5deg); }
-.sin-foto { display: grid; place-items: center; background: light-dark(#ffe3ea, #4a2c39); }
+.sin-foto { display: grid; place-items: center; background: light-dark(#FBE6EC, #4A343C); }
 .sin-foto svg { width: 70%; }
 .datos { padding: 12px 8px 6px; display: grid; gap: 2px; }
 .cat { font-size: 0.82rem; font-weight: 800; color: var(--rosa); }
@@ -237,13 +237,13 @@ button { cursor: pointer; }
   left: 18px;
   z-index: 1;
   background: var(--sol);
-  color: #3a1e2a;
+  color: #3D2A31;
   font-weight: 800;
   font-size: 0.78rem;
   padding: 0.25rem 0.7rem;
   border-radius: 999px;
   pointer-events: none;
-  box-shadow: 0 6px 10px -4px rgba(150, 90, 0, 0.5), inset 0 -3px 5px rgba(160, 90, 0, 0.25), inset 0 3px 5px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 10px -4px rgba(150, 80, 100, 0.35), inset 0 -3px 5px rgba(160, 90, 110, 0.2), inset 0 3px 5px rgba(255, 255, 255, 0.6);
   animation: latido 2.6s ease-in-out infinite;
 }
 @keyframes latido { 50% { transform: rotate(-4deg) scale(1.06); } }
@@ -266,7 +266,7 @@ button { cursor: pointer; }
 .corazon:hover { transform: scale(1.1); }
 .corazon:active { transform: scale(0.85); }
 .corazon svg { width: 22px; height: 22px; }
-.corazon[aria-pressed="true"], .corazon-ficha[aria-pressed="true"] { color: #e23e6f; }
+.corazon[aria-pressed="true"], .corazon-ficha[aria-pressed="true"] { color: #C2506F; }
 .corazon[aria-pressed="true"] path, .corazon-ficha[aria-pressed="true"] path { fill: currentColor; }
 .chispa { position: absolute; left: 18px; top: 18px; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; animation: chispa 0.7s var(--suave) forwards; }
 @keyframes chispa { to { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; } }
@@ -297,7 +297,7 @@ button { cursor: pointer; }
 .centrado { display: flex; justify-content: center; margin: 2rem 0; }
 
 /* Ficha de producto: ventana en escritorio, hoja desde abajo en el teléfono */
-.velo { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; background: rgba(58, 30, 42, 0.45); animation: velo 0.3s ease both; }
+.velo { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; background: rgba(61, 42, 49, 0.38); animation: velo 0.3s ease both; }
 @keyframes velo { from { opacity: 0; } }
 .velo.cerrando { animation: veloFuera 0.22s ease both; }
 @keyframes veloFuera { to { opacity: 0; } }

@@ -126,7 +126,7 @@ export function DetalleProducto({ producto, numeroWhatsApp, favorito, onFavorito
           <p className="texto">{producto.descripcion}</p>
           {disponible && (
             <span className="pastilla">
-              <i style={{ ["--c" as string]: producto.stock && producto.stock > 0 ? "#3BB273" : "#FFB703" }} />
+              <i style={{ ["--c" as string]: producto.stock && producto.stock > 0 ? "#9CC3A9" : "#E8CFC2" }} />
               {disponible}
             </span>
           )}
