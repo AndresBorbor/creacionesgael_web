@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creaciones Gael prototipo</title>
+<meta name="claude:search" content="Prototipo visual de la tienda web de Creaciones Gael, manualidades en fomix. Muestra un catálogo con filtros, búsqueda, favoritos y una ficha de producto para pedir por WhatsApp. Estilo claymorphism: superficies suaves y abultadas como arcilla, con microinteracciones y animaciones fluidas. Parecido a una tienda en línea o catálogo de manualidades.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#FFE1D6,#2A1820);
+  --bg2:light-dark(#FFD3C4,#331E28);
+  --clay:light-dark(#FFF6F1,#3D2632);
+  --clay2:light-dark(#FFEDE6,#47303C);
+  --ink:light-dark(#3A1E2A,#FCEFEA);
+  --soft:light-dark(#76505F,#DCC3CC);
+  --rosa:light-dark(#C92D62,#FF7FA6);
+  --rosa-fondo:light-dark(#C92D62,#E0457A);
+  --sol:#FFC93C;
+  --wa:light-dark(#15784A,#1F9E5E);
+  --sd:light-dark(rgba(176,84,60,.32),rgba(0,0,0,.55));
+  --hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.1));
+  --lo:light-dark(rgba(196,112,90,.28),rgba(0,0,0,.4));
+  --r:28px;
+  --muelle:cubic-bezier(.34,1.56,.64,1);
+  --suave:cubic-bezier(.22,1,.36,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:600}
+img,svg{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px;border-radius:20px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.envoltura{width:min(1240px,100% - 2*max(16px,4vw));margin-inline:auto}
+
+/* Superficie de arcilla */
+.clay{background:var(--clay);border-radius:var(--r);
+  box-shadow:0 18px 30px -14px var(--sd),inset 0 -7px 14px var(--lo),inset 0 7px 12px var(--hi)}
+
+/* Botones */
+.btn{position:relative;overflow:hidden;border:0;min-height:48px;padding:.7rem 1.4rem;border-radius:999px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;text-decoration:none;
+  background:var(--clay);color:var(--ink);
+  box-shadow:0 12px 22px -10px var(--sd),inset 0 -5px 10px var(--lo),inset 0 5px 9px var(--hi);
+  transition:transform .35s var(--muelle),box-shadow .3s var(--suave)}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active{transform:translateY(1px) scale(.95,.92);box-shadow:0 4px 10px -6px var(--sd),inset 0 5px 10px var(--lo),inset 0 -3px 6px var(--hi);transition-duration:.08s}
+.btn--rosa{background:var(--rosa-fondo);color:#fff;--lo:rgba(90,0,30,.35);--hi:rgba(255,255,255,.35)}
+.btn--wa{background:var(--wa);color:#fff;--lo:rgba(0,50,20,.35);--hi:rgba(255,255,255,.3)}
+.btn svg{width:22px;height:22px;flex:none}
+.onda{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:onda .6s var(--suave) forwards;pointer-events:none}
+@keyframes onda{to{transform:scale(1);opacity:0}}
+
+/* Encabezado */
+header{position:sticky;top:0;z-index:20;padding:14px 0;transition:padding .35s var(--suave)}
+header .barra{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:10px 12px 10px 16px;transition:border-radius .35s var(--suave)}
+header.compacto{padding:8px 0}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.marca svg{width:46px;height:46px;transition:transform .6s var(--muelle)}
+.marca:hover svg{transform:rotate(72deg) scale(1.08)}
+.marca b{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.35rem;line-height:1}
+.marca small{display:block;color:var(--soft);font-size:.8rem;font-weight:700}
+.buscador{flex:1 1 260px;max-width:460px;position:relative;order:3}
+.buscador input{width:100%;height:48px;border:0;border-radius:999px;padding:0 1rem 0 2.8rem;font-size:16px;background:var(--clay2);
+  box-shadow:inset 0 5px 10px var(--lo),inset 0 -4px 8px var(--hi);transition:box-shadow .3s}
+.buscador input:focus{outline:none;box-shadow:inset 0 5px 10px var(--lo),inset 0 -4px 8px var(--hi),0 0 0 3px var(--rosa)}
+.buscador svg{position:absolute;left:14px;top:13px;width:22px;height:22px;color:var(--soft);transition:transform .4s var(--muelle)}
+.buscador input:focus + svg{transform:rotate(-15deg) scale(1.15);color:var(--rosa)}
+.fav-cabecera{order:2;position:relative;width:48px;padding:0}
+.fav-cabecera .num{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--sol);color:#3A1E2A;
+  font-size:.75rem;font-weight:800;display:grid;place-items:center;padding:0 5px;box-shadow:0 4px 8px -3px var(--sd)}
+.fav-cabecera[aria-pressed=true]{background:var(--rosa-fondo);color:#fff}
+.salto{animation:salto .5s var(--muelle)}
+@keyframes salto{40%{transform:scale(1.35)}}
+@media(min-width:760px){.buscador{order:1}.fav-cabecera{order:2}}
+
+/* Portada */
+.portada{display:grid;gap:clamp(16px,3vw,40px);align-items:center;grid-template-columns:minmax(0,1fr);padding:clamp(16px,3vw,40px) 0 clamp(24px,4vw,56px)}
+@media(min-width:860px){.portada{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.portada h1{font-size:clamp(2.2rem,5.2vw,3.3rem);font-weight:700;max-width:14ch}
+.portada p{font-size:1.1rem;color:var(--soft);max-width:46ch;margin:1rem 0 1.5rem}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.escena{position:relative;height:clamp(260px,42vw,440px);border-radius:40px;background:var(--bg2);
+  box-shadow:inset 0 12px 24px var(--lo),inset 0 -10px 20px var(--hi)}
+@media(max-width:859px){.escena{order:-1}}
+.pieza{position:absolute;width:var(--t);animation:flotar var(--d,6s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.pieza > div{transition:transform .8s var(--suave);cursor:grab}
+.pieza > div:active{cursor:grabbing}
+.pieza svg{width:100%;height:auto;filter:none}
+@keyframes flotar{from{translate:0 -8px;rotate:-3deg}to{translate:0 10px;rotate:4deg}}
+.gelatina{animation:gelatina .7s var(--muelle)}
+@keyframes gelatina{25%{scale:1.18 .85}50%{scale:.9 1.12}75%{scale:1.05 .96}}
+
+/* Pasos */
+.pasos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-bottom:clamp(28px,4vw,56px)}
+.paso{display:flex;gap:14px;align-items:center;padding:16px 18px}
+.paso .icono{flex:none;width:56px;height:56px;border-radius:20px;display:grid;place-items:center;background:var(--bg2);box-shadow:inset 0 4px 8px var(--lo),inset 0 -3px 6px var(--hi)}
+.paso .icono svg{width:30px;height:30px;color:var(--rosa)}
+.paso b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.1rem}
+.paso span{color:var(--soft);font-size:.95rem}
+
+/* Catálogo */
+.cabeza-cat{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
+.cabeza-cat h2{font-size:clamp(2rem,4vw,2.6rem)}
+.conteo{color:var(--soft);font-weight:700}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:8px 4px 16px;margin:0 -4px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;min-height:44px;padding:.5rem 1.15rem;border-radius:999px;font-weight:800;background:var(--clay);color:var(--ink);
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 10px 18px -10px var(--sd),inset 0 -4px 8px var(--lo),inset 0 4px 8px var(--hi);
+  transition:transform .35s var(--muelle),background .25s,color .25s,box-shadow .25s}
+.chip:hover{transform:translateY(-2px)}
+.chip:active{transform:scale(.93)}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 -2px 3px rgba(0,0,0,.2)}
+.chip[aria-pressed=true]{background:var(--rosa-fondo);color:#fff;box-shadow:inset 0 6px 12px rgba(90,0,30,.4),inset 0 -3px 6px rgba(255,255,255,.3);transform:translateY(2px)}
+.rejilla{display:grid;gap:clamp(14px,2vw,24px);grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+@media(max-width:560px){.rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.tarjeta{position:relative;perspective:900px;animation:aparecer .6s var(--suave) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes aparecer{from{opacity:0;transform:translateY(22px) scale(.94)}}
+.tarjeta .cuerpo{height:100%;display:flex;flex-direction:column;padding:10px;border-radius:var(--r);background:var(--clay);
+  box-shadow:0 18px 30px -14px var(--sd),inset 0 -7px 14px var(--lo),inset 0 7px 12px var(--hi);
+  transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .5s var(--suave),box-shadow .4s}
+.tarjeta:hover .cuerpo{box-shadow:0 26px 36px -16px var(--sd),inset 0 -7px 14px var(--lo),inset 0 7px 12px var(--hi)}
+.ver{all:unset;cursor:pointer;display:flex;flex-direction:column;flex:1;border-radius:22px}
+.ver:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.ver:active .marco{transform:scale(.96,.94)}
+.marco{position:relative;aspect-ratio:1;border-radius:22px;background:var(--f);display:grid;place-items:center;overflow:hidden;
+  box-shadow:inset 0 -8px 16px rgba(120,40,30,.12),inset 0 8px 14px rgba(255,255,255,.6);transition:transform .35s var(--muelle)}
+.marco svg{width:82%;transition:transform .6s var(--muelle)}
+.tarjeta:hover .marco svg{transform:scale(1.07) rotate(-4deg)}
+.datos{padding:12px 8px 6px;display:grid;gap:2px}
+.cat{font-size:.82rem;font-weight:800;color:var(--rosa)}
+.nombre{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.12rem;line-height:1.15}
+.desc{color:var(--soft);font-size:.92rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.precio{font-family:Fredoka,sans-serif;font-weight:700;font-size:1.3rem;color:var(--ink);margin-top:4px}
+.sello{position:absolute;top:18px;left:18px;z-index:1;background:var(--sol);color:#3A1E2A;font-weight:800;font-size:.78rem;padding:.25rem .7rem;border-radius:999px;
+  box-shadow:0 6px 10px -4px rgba(150,90,0,.5),inset 0 -3px 5px rgba(160,90,0,.25),inset 0 3px 5px rgba(255,255,255,.6);animation:latido 2.6s ease-in-out infinite}
+@keyframes latido{50%{transform:rotate(-4deg) scale(1.06)}}
+.corazon{position:absolute;top:16px;right:16px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--clay);color:var(--soft);
+  box-shadow:0 8px 14px -6px var(--sd),inset 0 -3px 6px var(--lo),inset 0 3px 6px var(--hi);transition:transform .35s var(--muelle),color .2s}
+.corazon:hover{transform:scale(1.1)}
+.corazon:active{transform:scale(.85)}
+.corazon svg{width:22px;height:22px}
+.corazon[aria-pressed=true]{color:#E23E6F}
+.corazon[aria-pressed=true] path{fill:currentColor}
+.chispa{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:chispa .7s var(--suave) forwards}
+@keyframes chispa{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--x),var(--y)) scale(0);opacity:.2}}
+
+/* Estados */
+.esqueleto .marco{background:var(--clay2)}
+.esqueleto .linea{height:14px;border-radius:7px;background:var(--clay2);margin:10px 8px 0;box-shadow:inset 0 3px 6px var(--lo)}
+.esqueleto .linea:last-child{width:45%;height:20px;margin-bottom:8px}
+.esqueleto .cuerpo{animation:respirar 1.4s ease-in-out infinite}
+@keyframes respirar{50%{opacity:.6;transform:scale(.985)}}
+.cargador{display:flex;align-items:center;gap:14px;justify-content:center;padding:8px 0 22px;color:var(--soft);font-weight:700}
+.bolitas{display:flex;gap:8px}
+.bolitas i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 5px rgba(0,0,0,.2),inset 0 3px 4px rgba(255,255,255,.6);animation:bote .9s var(--muelle) infinite alternate}
+.bolitas i:nth-child(2){animation-delay:.15s}.bolitas i:nth-child(3){animation-delay:.3s}
+@keyframes bote{from{transform:translateY(4px) scale(1.15,.85)}to{transform:translateY(-14px) scale(.95,1.05)}}
+.aviso{display:grid;justify-items:center;text-align:center;gap:10px;padding:clamp(24px,5vw,48px) 20px;animation:aparecer .6s var(--suave) both}
+.aviso svg{width:min(220px,60%)}
+.aviso h3{font-size:1.6rem}
+.aviso p{margin:0 0 8px;color:var(--soft);max-width:42ch}
+
+/* Ficha de producto */
+.velo{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(58,30,42,.45);animation:velo .3s ease both}
+@keyframes velo{from{opacity:0}}
+.ficha{position:relative;width:min(920px,100%);max-height:min(92vh,100%);overflow:auto;display:grid;gap:20px;padding:18px;
+  grid-template-columns:minmax(0,1fr);animation:abrir .55s var(--muelle) both;overscroll-behavior:contain}
+@keyframes abrir{from{opacity:0;transform:translateY(40px) scale(.9)}}
+.cerrando .velo,.velo.cerrando{animation:velo .25s ease reverse both}
+.velo.cerrando .ficha{animation:cerrar .25s ease both}
+@keyframes cerrar{to{opacity:0;transform:translateY(30px) scale(.95)}}
+@media(min-width:760px){.ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:22px}}
+@media(max-width:759px){.velo{place-items:end center;padding:0}.ficha{border-radius:32px 32px 0 0;max-height:90vh}}
+.ficha .marco svg{width:78%}
+.ficha .marco.cambio svg{animation:gelatina .6s var(--muelle)}
+.cerrar{position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;padding:0}
+.ficha .info{display:grid;gap:12px;align-content:start;padding:6px 4px}
+.ficha h2{font-size:clamp(1.8rem,4vw,2.4rem);padding-right:48px}
+.ficha .precio{font-size:2rem;margin:0}
+.ficha .texto{margin:0;color:var(--soft)}
+.pastilla{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:.35rem .85rem;border-radius:999px;background:var(--clay2);font-weight:700;font-size:.9rem;
+  box-shadow:inset 0 3px 6px var(--lo),inset 0 -2px 4px var(--hi)}
+.pastilla i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.grupo{border:0;padding:0;margin:0;display:grid;gap:8px}
+.grupo legend,.grupo .etq{font-weight:800;padding:0;margin-bottom:6px}
+.muestras{display:flex;flex-wrap:wrap;gap:10px}
+.muestra{width:48px;height:48px;border-radius:50%;border:0;padding:0;background:var(--c);position:relative;
+  box-shadow:0 8px 12px -6px var(--sd),inset 0 -5px 8px rgba(0,0,0,.22),inset 0 5px 8px rgba(255,255,255,.55);transition:transform .35s var(--muelle)}
+.muestra:hover{transform:scale(1.1)}
+.muestra[aria-checked=true]{transform:scale(1.12);outline:3px solid var(--ink);outline-offset:3px}
+.contador{display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:var(--clay2);justify-self:start;
+  box-shadow:inset 0 4px 8px var(--lo),inset 0 -3px 6px var(--hi)}
+.contador button{width:44px;height:44px;min-height:0;padding:0;font-size:1.4rem}
+.contador output{min-width:2.5ch;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.3rem}
+.contador output.salto{display:inline-block}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.botones .btn--wa{flex:1 1 220px}
+.corazon-ficha[aria-pressed=true]{color:#E23E6F}
+.corazon-ficha[aria-pressed=true] path{fill:currentColor}
+
+/* Avisos flotantes y panel de prueba */
+.tostadas{position:fixed;left:50%;bottom:96px;z-index:60;translate:-50% 0;display:grid;gap:8px;width:min(440px,calc(100% - 32px));pointer-events:none}
+.tostada{padding:12px 16px;font-weight:700;animation:tostada .5s var(--muelle) both}
+.tostada.fuera{animation:tostadaFuera .3s ease both}
+@keyframes tostada{from{opacity:0;transform:translateY(20px) scale(.9)}}
+@keyframes tostadaFuera{to{opacity:0;transform:translateY(10px) scale(.95)}}
+.tostada small{display:block;font-weight:600;color:var(--soft)}
+.panel{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;max-width:calc(100% - 24px);overflow-x:auto;border-radius:999px}
+.panel span{font-size:.85rem;font-weight:800;color:var(--soft);white-space:nowrap}
+.panel button{flex:none;border:0;min-height:40px;padding:0 .9rem;border-radius:999px;font-weight:800;font-size:.9rem;background:transparent;transition:background .25s,color .25s}
+.panel button[aria-pressed=true]{background:var(--rosa-fondo);color:#fff;box-shadow:inset 0 4px 8px rgba(90,0,30,.4)}
+
+footer{margin-top:clamp(40px,6vw,72px);padding:28px 0;background:var(--bg2)}
+footer .envoltura{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--soft);font-weight:600}
+footer b{color:var(--ink);font-family:Fredoka,sans-serif;font-weight:600;font-size:1.1rem}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header id="cabecera">
+  <div class="envoltura">
+    <div class="barra clay">
+      <a class="marca" href="#inicio" aria-label="Creaciones Gael, inicio">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#FF7A9C"><circle cx="32" cy="15" r="12"/><circle cx="48" cy="27" r="12"/><circle cx="42" cy="46" r="12"/><circle cx="22" cy="46" r="12"/><circle cx="16" cy="27" r="12"/></g><circle cx="32" cy="33" r="10" fill="#FFC93C"/><circle cx="28" cy="29" r="3" fill="#fff" opacity=".7"/></svg>
+        <span><b>Creaciones Gael</b><small>Manualidades en fomix</small></span>
+      </a>
+      <label class="buscador">
+        <span class="oculto">Buscar productos</span>
+        <input id="buscar" type="search" placeholder="Busca flores, fiestas, regalos…" autocomplete="off" maxlength="60">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>
+      </label>
+      <button id="soloFav" class="btn fav-cabecera" type="button" aria-pressed="false" aria-label="Ver solo mis favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        <span class="num" id="numFav" aria-hidden="true">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="envoltura portada">
+    <div>
+      <h1>Manualidades en fomix, hechas a mano</h1>
+      <p>Flores, decoración para fiestas, regalos y cosas para la escuela. Elige lo que te guste, escríbenos por WhatsApp y lo preparamos para ti.</p>
+      <div class="acciones">
+        <a class="btn btn--rosa" href="#catalogo">Ver el catálogo</a>
+        <a class="btn" href="#como-pedir">Cómo pedir</a>
+      </div>
+    </div>
+    <div class="escena" id="escena" aria-hidden="true"></div>
+  </section>
+
+  <section class="envoltura pasos" id="como-pedir" aria-label="Cómo pedir">
+    <div class="paso clay">
+      <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1 3-4 4-4 8a4 4 0 0 0 8 0c0-4-3-5-4-8Z"/><path d="M12 15v6"/></svg></span>
+      <span><b>Elige tu producto</b><span>Mira colores y precios en el catálogo.</span></span>
+    </div>
+    <div class="paso clay">
+      <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l1.4-4A8 8 0 1 1 9 18.6Z"/><path d="M9 11h6M9 14h4"/></svg></span>
+      <span><b>Escríbenos por WhatsApp</b><span>El mensaje ya va con tu pedido escrito.</span></span>
+    </div>
+    <div class="paso clay">
+      <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S9 9 12 9Zm0 0c2-4 6-4 6-1.5S15 9 12 9Z"/></svg></span>
+      <span><b>Coordinamos la entrega</b><span>Acordamos contigo el día y el lugar.</span></span>
+    </div>
+  </section>
+
+  <section class="envoltura" id="catalogo" aria-labelledby="titulo-cat">
+    <div class="cabeza-cat">
+      <h2 id="titulo-cat">Catálogo</h2>
+      <span class="conteo" id="conteo" aria-live="polite"></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+    <div id="zona"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <b>Creaciones Gael</b>
+    <span>Prototipo de diseño: productos, precios y fotos son de ejemplo.</span>
+  </div>
+</footer>
+
+<div class="tostadas" id="tostadas" aria-live="polite"></div>
+
+<div class="panel clay" role="group" aria-label="Probar estados de la página">
+  <span>Ver estado:</span>
+  <button type="button" data-estado="normal" aria-pressed="true">Normal</button>
+  <button type="button" data-estado="cargando" aria-pressed="false">Cargando</button>
+  <button type="button" data-estado="vacio" aria-pressed="false">Vacío</button>
+  <button type="button" data-estado="error" aria-pressed="false">Error</button>
+</div>
+
+<script>
+{
+const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = s => document.querySelector(s);
+
+/* ---------- Colores y dibujos de fomix ---------- */
+function mezcla(a, b, t){
+  const p = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+  const x = p(a), y = p(b);
+  return '#' + x.map((v,i) => Math.round(v + (y[i]-v)*t).toString(16).padStart(2,'0')).join('');
+}
+let uid = 0;
+function dibujo(tipo, color){
+  const defs = [];
+  const g = c => { const id = 'g' + (++uid);
+    defs.push(`<radialGradient id="${id}" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="${mezcla(c,'#ffffff',.5)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${mezcla(c,'#000000',.25)}"/></radialGradient>`);
+    return `url(#${id})`; };
+  const cuerpo = DIBUJOS[tipo](g, color);
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${defs.join('')}</defs><ellipse cx="100" cy="188" rx="62" ry="8" fill="rgba(90,30,20,.14)"/>${cuerpo}</svg>`;
+}
+const brillo = (x,y,rx,ry,r=0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".55" transform="rotate(${r} ${x} ${y})"/>`;
+const estrella = (cx,cy,R,r) => Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;return `${(cx+d*Math.cos(a)).toFixed(1)},${(cy+d*Math.sin(a)).toFixed(1)}`}).join(' ');
+const florecita = (g,x,y,s,c) => [0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-s}" rx="${s*.62}" ry="${s*.85}" fill="${g(c)}" transform="rotate(${a} ${x} ${y})"/>`).join('') + `<circle cx="${x}" cy="${y}" r="${s*.55}" fill="${g('#FFC93C')}"/>`;
+const VERDE = '#3BB273';
+
+const DIBUJOS = {
+  flor:(g,c)=>`<path d="M100 120 C98 150 104 165 100 186" stroke="${mezcla(VERDE,'#000000',.1)}" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <ellipse cx="128" cy="160" rx="26" ry="11" fill="${g(VERDE)}" transform="rotate(-30 128 160)"/>
+    <ellipse cx="74" cy="150" rx="22" ry="10" fill="${g(VERDE)}" transform="rotate(30 74 150)"/>
+    ${[0,60,120,180,240,300].map(a=>`<ellipse cx="100" cy="58" rx="26" ry="36" fill="${g(c)}" transform="rotate(${a} 100 92)"/>`).join('')}
+    <circle cx="100" cy="92" r="24" fill="${g('#FFC93C')}"/>${brillo(92,84,8,5,-30)}`,
+  rosa:(g,c)=>`<rect x="40" y="110" width="120" height="74" rx="18" fill="${g('#8ECAE6')}"/><rect x="34" y="100" width="132" height="24" rx="12" fill="${g('#6BB5DA')}"/>
+    <ellipse cx="62" cy="96" rx="20" ry="9" fill="${g(VERDE)}" transform="rotate(-25 62 96)"/><ellipse cx="138" cy="96" rx="20" ry="9" fill="${g(VERDE)}" transform="rotate(25 138 96)"/>
+    <circle cx="100" cy="72" r="40" fill="${g(c)}"/>
+    <path d="M100 52c14 0 22 10 18 20s-18 12-24 4 2-16 10-12" stroke="${mezcla(c,'#000000',.28)}" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 70c2 18 16 28 32 28" stroke="${mezcla(c,'#000000',.22)}" stroke-width="5" fill="none" stroke-linecap="round"/>${brillo(84,52,10,6,-30)}`,
+  unicornio:(g,c)=>`<rect x="48" y="138" width="104" height="44" rx="16" fill="${g(c)}"/>
+    <path d="M86 50 L104 4 L114 54 Z" fill="${g('#FFC93C')}"/>
+    <circle cx="68" cy="66" r="20" fill="${g('#FF7A9C')}"/><circle cx="60" cy="96" r="18" fill="${g('#A68BFF')}"/><circle cx="64" cy="124" r="16" fill="${g('#5CC8E8')}"/>
+    <ellipse cx="108" cy="96" rx="48" ry="46" fill="${g('#FFF8F3')}"/>
+    <ellipse cx="80" cy="54" rx="10" ry="18" fill="${g('#FFF8F3')}" transform="rotate(-20 80 54)"/>
+    <path d="M92 98q8 8 16 0M124 98q8 8 16 0" stroke="#3A1E2A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <circle cx="94" cy="116" r="8" fill="#FF9DB5" opacity=".8"/><circle cx="138" cy="116" r="8" fill="#FF9DB5" opacity=".8"/>${brillo(96,70,14,7,-20)}`,
+  caja:(g,c)=>`<rect x="40" y="86" width="120" height="96" rx="16" fill="${g(c)}"/>
+    <rect x="30" y="68" width="140" height="34" rx="14" fill="${g(mezcla(c,'#ffffff',.15))}"/>
+    <rect x="90" y="68" width="20" height="114" rx="6" fill="${g('#FF5C8A')}"/>
+    <ellipse cx="78" cy="52" rx="26" ry="16" fill="${g('#FF5C8A')}" transform="rotate(-25 78 52)"/><ellipse cx="122" cy="52" rx="26" ry="16" fill="${g('#FF5C8A')}" transform="rotate(25 122 52)"/>
+    <circle cx="100" cy="64" r="13" fill="${g('#E23E6F')}"/>${brillo(58,82,14,5)}`,
+  letras:(g,c)=>`<text x="58" y="168" font-family="Fredoka, sans-serif" font-weight="700" font-size="150" text-anchor="middle" fill="${g(c)}" transform="rotate(-8 58 120)">G</text>
+    <text x="142" y="172" font-family="Fredoka, sans-serif" font-weight="700" font-size="130" text-anchor="middle" fill="${g('#FFB703')}" transform="rotate(8 142 120)">A</text>
+    ${florecita(g,52,54,11,'#FF7A9C')}${florecita(g,158,60,9,'#A68BFF')}`,
+  llavero:(g,c)=>`<circle cx="100" cy="26" r="16" fill="none" stroke="#B9A9AF" stroke-width="6"/>
+    <path d="M100 42v22" stroke="#B9A9AF" stroke-width="5" stroke-dasharray="5 4"/>
+    <circle cx="62" cy="80" r="20" fill="${g(c)}"/><circle cx="138" cy="80" r="20" fill="${g(c)}"/>
+    <circle cx="62" cy="80" r="9" fill="${g('#FFD6C9')}"/><circle cx="138" cy="80" r="9" fill="${g('#FFD6C9')}"/>
+    <circle cx="100" cy="120" r="56" fill="${g(c)}"/><ellipse cx="100" cy="140" rx="28" ry="22" fill="${g('#FFE7D9')}"/>
+    <ellipse cx="100" cy="130" rx="10" ry="7" fill="#3A1E2A"/><circle cx="78" cy="108" r="6" fill="#3A1E2A"/><circle cx="122" cy="108" r="6" fill="#3A1E2A"/>
+    <path d="M92 146q8 7 16 0" stroke="#3A1E2A" stroke-width="4" fill="none" stroke-linecap="round"/>${brillo(80,90,14,7,-30)}`,
+  topper:(g,c)=>`<rect x="96" y="110" width="8" height="76" rx="4" fill="${g('#E9D8C8')}"/>
+    <polygon points="${estrella(100,64,54,24)}" fill="${g('#FFC93C')}" stroke-linejoin="round"/>
+    <rect x="34" y="118" width="132" height="40" rx="18" fill="${g(c)}"/>
+    <text x="100" y="146" font-family="Fredoka, sans-serif" font-weight="600" font-size="22" text-anchor="middle" fill="#fff">¡Feliz día!</text>${brillo(86,48,10,6,-30)}`,
+  corona:(g,c)=>`<circle cx="100" cy="98" r="62" fill="none" stroke="${mezcla(VERDE,'#000000',.1)}" stroke-width="16"/>
+    ${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,x=100+62*Math.cos(a),y=98+62*Math.sin(a);return i%2?`<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="${g(VERDE)}" transform="rotate(${i*45+90} ${x} ${y})"/>`:florecita(g,x,y,13,[c,'#FFB703',c,'#A68BFF'][i/2])}).join('')}
+    <path d="M86 160l-10 26M114 160l10 26" stroke="#FF5C8A" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="160" r="10" fill="${g('#FF5C8A')}"/>`,
+  marcapaginas:(g,c)=>`<g transform="rotate(-10 100 100)"><rect x="66" y="30" width="68" height="150" rx="16" fill="${g(c)}"/>
+    <path d="M100 74s-22-13-22-28a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 15-22 28-22 28Z" fill="${g('#FF5C8A')}"/>
+    <circle cx="100" cy="18" r="7" fill="${g('#FFC93C')}"/><path d="M100 24v10" stroke="#FFC93C" stroke-width="4"/>
+    <path d="M80 110h40M80 126h40M80 142h28" stroke="${mezcla(c,'#ffffff',.5)}" stroke-width="5" stroke-linecap="round"/>${brillo(82,50,6,14)}</g>`,
+  buho:(g,c)=>`<rect x="70" y="16" width="16" height="70" rx="4" fill="${g('#5CC8E8')}"/><polygon points="70,16 78,2 86,16" fill="#F3D9B1"/>
+    <rect x="114" y="8" width="16" height="78" rx="4" fill="${g('#FF7A9C')}"/><polygon points="114,8 122,-6 130,8" fill="#F3D9B1"/>
+    <rect x="46" y="60" width="108" height="124" rx="28" fill="${g(c)}"/>
+    <path d="M46 84 L62 52 L78 72 Z M154 84 L138 52 L122 72 Z" fill="${g(c)}"/>
+    <circle cx="78" cy="104" r="22" fill="${g('#FFFFFF')}"/><circle cx="122" cy="104" r="22" fill="${g('#FFFFFF')}"/>
+    <circle cx="82" cy="106" r="10" fill="#3A1E2A"/><circle cx="118" cy="106" r="10" fill="#3A1E2A"/><circle cx="85" cy="102" r="3" fill="#fff"/><circle cx="121" cy="102" r="3" fill="#fff"/>
+    <polygon points="92,126 108,126 100,140" fill="${g('#FFB703')}"/>
+    <ellipse cx="100" cy="162" rx="30" ry="16" fill="${g(mezcla(c,'#ffffff',.4))}"/>${brillo(62,80,6,14)}`,
+  sobre:(g,c)=>`<rect x="26" y="56" width="148" height="110" rx="16" fill="${g('#FFF8F3')}"/>
+    <path d="M30 64l70 54 70-54" stroke="${mezcla('#FFF8F3','#000000',.12)}" stroke-width="6" fill="none" stroke-linejoin="round"/>
+    <circle cx="100" cy="114" r="20" fill="${g(c)}"/>${florecita(g,152,60,14,c)}${florecita(g,46,152,10,'#FFB703')}`,
+  nube:(g,c)=>`<g>${[[70,110,34],[104,92,42],[140,112,32],[100,126,36]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${g(c)}"/>`).join('')}</g>
+    <circle cx="88" cy="112" r="5" fill="#3A1E2A"/><circle cx="118" cy="112" r="5" fill="#3A1E2A"/><path d="M96 124q7 6 14 0" stroke="#3A1E2A" stroke-width="4" fill="none" stroke-linecap="round"/>${brillo(90,70,14,7,-20)}`,
+  corazon:(g,c)=>`<path d="M100 172S30 128 30 78a34 34 0 0 1 70-14 34 34 0 0 1 70 14c0 50-70 94-70 94Z" fill="${g(c)}"/>${brillo(62,66,14,8,-35)}`,
+  estrella:(g,c)=>`<polygon points="${estrella(100,104,84,38)}" fill="${g(c)}" stroke="${g(c)}" stroke-width="14" stroke-linejoin="round"/>${brillo(80,80,10,6,-30)}`
+};
+
+/* ---------- Datos de ejemplo ---------- */
+const CATS = [
+  {slug:'', nombre:'Todo', c:'#FF7A9C'},
+  {slug:'flores', nombre:'Flores', c:'#FF7A9C'},
+  {slug:'fiestas', nombre:'Fiestas', c:'#FFB703'},
+  {slug:'regalos', nombre:'Regalos', c:'#5CC8E8'},
+  {slug:'decoracion', nombre:'Decoración', c:'#3BB273'},
+  {slug:'escolar', nombre:'Escolar', c:'#A68BFF'}
+];
+const PRODUCTOS = [
+  {id:'flor-gigante', nombre:'Flor gigante', cat:'flores', precio:12, arte:'flor', fondo:'#FFE3EA', destacado:true, stock:'disponible',
+   desc:'Flor de unos 60 cm para salas, bodas y quinceañeras. Pétalos moldeados con calor y pintados a mano.',
+   colores:[['Rosado','#FF7A9C'],['Naranja','#FF9F43'],['Lila','#A68BFF']]},
+  {id:'corona-puerta', nombre:'Corona de flores para puerta', cat:'decoracion', precio:15, arte:'corona', fondo:'#E3F5EA', destacado:true, stock:'pedido',
+   desc:'Corona de 35 cm con flores de fomix y lazo. Se puede personalizar con el nombre de la familia.',
+   colores:[['Rosado','#FF7A9C'],['Rojo','#E8484F'],['Celeste','#5CC8E8']]},
+  {id:'centro-unicornio', nombre:'Centro de mesa unicornio', cat:'fiestas', precio:8.5, arte:'unicornio', fondo:'#F1EBFF', stock:'disponible',
+   desc:'Para cumpleaños infantiles. Lleva base firme y se arma en minutos.',
+   colores:[['Lila','#A68BFF'],['Rosado','#FF7A9C'],['Celeste','#5CC8E8']]},
+  {id:'caja-regalo', nombre:'Caja de regalo con lazo', cat:'regalos', precio:6, arte:'caja', fondo:'#E2F4FB', stock:'disponible',
+   desc:'Caja de 15 × 15 cm forrada en fomix escarchado, ideal para dulces o detalles.',
+   colores:[['Celeste','#5CC8E8'],['Menta','#3BB273'],['Amarillo','#FFB703']]},
+  {id:'toppers-pastel', nombre:'Toppers para pastel', cat:'fiestas', precio:5, arte:'topper', fondo:'#FFF4D6', stock:'disponible',
+   desc:'Juego de estrella y cartel con el mensaje que elijas. Palito de madera incluido.',
+   colores:[['Rosado','#FF5C8A'],['Celeste','#3FA9D8'],['Verde','#2E9F62']]},
+  {id:'letras-decorativas', nombre:'Letras decorativas', cat:'decoracion', precio:3, arte:'letras', fondo:'#FFEBDD', stock:'pedido',
+   desc:'Letras de 20 cm con flores pequeñas. El precio es por letra: arma nombres o iniciales.',
+   colores:[['Rosado','#FF7A9C'],['Celeste','#5CC8E8'],['Lila','#A68BFF']]},
+  {id:'llavero-osito', nombre:'Llavero de osito', cat:'regalos', precio:2.5, arte:'llavero', fondo:'#FDEBDD', stock:'disponible',
+   desc:'Llavero pequeño y resistente. Perfecto como recuerdo para fiestas.',
+   colores:[['Café','#C98A5B'],['Panda','#8C8C99'],['Rosado','#FF9DB5']]},
+  {id:'portalapices-buho', nombre:'Portalápices búho', cat:'escolar', precio:4, arte:'buho', fondo:'#EAF0FF', stock:'disponible',
+   desc:'Organizador de escritorio hecho con tubo reciclado y fomix. Entran unos 10 lápices.',
+   colores:[['Lila','#A68BFF'],['Naranja','#FF9F43'],['Verde','#3BB273']]},
+  {id:'marcapaginas', nombre:'Separador de libros', cat:'escolar', precio:1.5, arte:'marcapaginas', fondo:'#E8F7F0', stock:'disponible',
+   desc:'Separador con corazón en relieve. Se puede poner el nombre del estudiante.',
+   colores:[['Menta','#3BB273'],['Celeste','#5CC8E8'],['Amarillo','#FFB703']]},
+  {id:'rosa-en-caja', nombre:'Rosa en cajita', cat:'flores', precio:3.5, arte:'rosa', fondo:'#FFE6EC', stock:'disponible',
+   desc:'Una rosa de fomix en su cajita, lista para regalar en el Día de la Madre o San Valentín.',
+   colores:[['Rojo','#E8484F'],['Rosado','#FF7A9C'],['Blanco','#F4EDEA']]},
+  {id:'invitaciones', nombre:'Invitaciones con flor', cat:'fiestas', precio:1.25, arte:'sobre', fondo:'#FFF0E6', stock:'pedido',
+   desc:'Sobre con flor de fomix y tarjeta impresa con los datos de tu evento. Precio por unidad.',
+   colores:[['Rosado','#FF7A9C'],['Lila','#A68BFF'],['Celeste','#5CC8E8']]}
+];
+const plata = new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD'});
+const nombreCat = s => CATS.find(c=>c.slug===s)?.nombre || '';
+const colorCat = s => CATS.find(c=>c.slug===s)?.c || '#FF7A9C';
+const sinTildes = t => t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+/* ---------- Estado ---------- */
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem('cg-favs') || '[]')); } catch {}
+const guardarFavs = () => { try { localStorage.setItem('cg-favs', JSON.stringify([...favs])); } catch {} };
+const est = { cat:'', q:'', soloFav:false, modo:'cargando' };
+
+/* ---------- Escena de la portada ---------- */
+const PIEZAS = [
+  {a:'flor',c:'#FF7A9C',x:'8%',y:'14%',t:'38%',d:'6s'},
+  {a:'nube',c:'#FFFFFF',x:'52%',y:'4%',t:'30%',d:'7.5s',dl:'-2s'},
+  {a:'estrella',c:'#FFC93C',x:'62%',y:'40%',t:'30%',d:'5.5s',dl:'-1s'},
+  {a:'corazon',c:'#E23E6F',x:'40%',y:'58%',t:'24%',d:'6.5s',dl:'-3s'},
+  {a:'buho',c:'#A68BFF',x:'4%',y:'58%',t:'26%',d:'8s',dl:'-4s'},
+  {a:'caja',c:'#5CC8E8',x:'76%',y:'8%',t:'20%',d:'7s',dl:'-1.5s'}
+];
+const escena = $('#escena');
+escena.innerHTML = PIEZAS.map((p,i)=>`<div class="pieza" style="left:${p.x};top:${p.y};--t:${p.t};--d:${p.d};--dl:${p.dl||'0s'}"><div data-p="${i+1}">${dibujo(p.a,p.c)}</div></div>`).join('');
+escena.addEventListener('pointermove', e => {
+  if (reducir.matches || e.pointerType !== 'mouse') return;
+  const r = escena.getBoundingClientRect();
+  const dx = (e.clientX - r.left)/r.width - .5, dy = (e.clientY - r.top)/r.height - .5;
+  escena.querySelectorAll('[data-p]').forEach(el => { const k = el.dataset.p * 6;
+    el.style.transform = `translate(${(-dx*k).toFixed(1)}px,${(-dy*k).toFixed(1)}px)`; });
+});
+escena.addEventListener('pointerleave', () => escena.querySelectorAll('[data-p]').forEach(el => el.style.transform = ''));
+escena.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.pieza'); if (!el || reducir.matches) return;
+  el.classList.remove('gelatina'); void el.offsetWidth; el.classList.add('gelatina');
+});
+escena.addEventListener('animationend', e => e.target.classList.remove('gelatina'));
+
+/* ---------- Encabezado compacto ---------- */
+const cab = $('#cabecera');
+addEventListener('scroll', () => cab.classList.toggle('compacto', scrollY > 24), {passive:true});
+
+/* ---------- Ondas en botones ---------- */
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.btn'); if (!b || reducir.matches) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2;
+  const o = document.createElement('span'); o.className = 'onda';
+  o.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+  b.append(o); o.addEventListener('animationend', () => o.remove());
+});
+
+/* ---------- Avisos ---------- */
+function avisar(t, sub){
+  const d = document.createElement('div'); d.className = 'tostada clay';
+  d.textContent = t;
+  if (sub){ const s = document.createElement('small'); s.textContent = sub; d.append(s); }
+  $('#tostadas').append(d);
+  setTimeout(() => { d.classList.add('fuera'); setTimeout(() => d.remove(), reducir.matches ? 0 : 300); }, 3600);
+}
+
+/* ---------- Chips ---------- */
+$('#chips').innerHTML = CATS.map(c => `<button type="button" class="chip" data-cat="${c.slug}" aria-pressed="${c.slug===''}"><i style="--c:${c.c}"></i>${c.nombre}</button>`).join('');
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  est.cat = b.dataset.cat;
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+  b.scrollIntoView({block:'nearest', inline:'center', behavior: reducir.matches ? 'auto' : 'smooth'});
+  pintar();
+});
+
+/* ---------- Búsqueda y favoritos ---------- */
+let espera;
+$('#buscar').addEventListener('input', e => { clearTimeout(espera); espera = setTimeout(() => { est.q = e.target.value; pintar(); }, 220); });
+$('#buscar').addEventListener('keydown', e => { if (e.key === 'Enter') $('#catalogo').scrollIntoView(); });
+const bFav = $('#soloFav');
+bFav.addEventListener('click', () => {
+  est.soloFav = !est.soloFav; bFav.setAttribute('aria-pressed', est.soloFav);
+  bFav.setAttribute('aria-label', est.soloFav ? 'Ver todos los productos' : 'Ver solo mis favoritos');
+  pintar(); $('#catalogo').scrollIntoView();
+});
+function contarFavs(saltar){
+  const n = $('#numFav'); n.textContent = favs.size;
+  if (saltar && !reducir.matches){ n.classList.remove('salto'); void n.offsetWidth; n.classList.add('salto'); }
+}
+function chispas(boton){
+  if (reducir.matches) return;
+  const cols = ['#FF5C8A','#FFC93C','#5CC8E8','#A68BFF'];
+  for (let i = 0; i < 8; i++){
+    const s = document.createElement('span'); s.className = 'chispa';
+    const a = i * Math.PI / 4;
+    s.style.cssText = `left:18px;top:18px;background:${cols[i%4]};--x:${Math.cos(a)*30}px;--y:${Math.sin(a)*30}px`;
+    boton.append(s); s.addEventListener('animationend', () => s.remove());
+  }
+}
+function alternarFav(id, boton){
+  const p = PRODUCTOS.find(x => x.id === id);
+  const on = !favs.has(id);
+  on ? favs.add(id) : favs.delete(id);
+  guardarFavs(); contarFavs(true);
+  document.querySelectorAll(`.corazon[data-id="${id}"]`).forEach(b => {
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', `${on ? 'Quitar de' : 'Guardar en'} favoritos: ${p.nombre}`);
+  });
+  if (on) chispas(boton);
+  avisar(on ? 'Guardado en tus favoritos' : 'Quitado de tus favoritos', p.nombre);
+  if (est.soloFav && !on) pintar();
+}
+const iconoCorazon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
+
+/* ---------- Catálogo ---------- */
+const zona = $('#zona');
+function filtrados(){
+  const q = sinTildes(est.q.trim());
+  return PRODUCTOS.filter(p => (!est.cat || p.cat === est.cat) && (!est.soloFav || favs.has(p.id)) &&
+    (!q || sinTildes(`${p.nombre} ${p.desc} ${nombreCat(p.cat)}`).includes(q)))
+    .sort((a,b) => (b.destacado?1:0) - (a.destacado?1:0));
+}
+function tarjeta(p, i){
+  const f = favs.has(p.id);
+  return `<article class="tarjeta" style="--i:${i}">
+    ${p.destacado ? '<span class="sello">Destacado</span>' : ''}
+    <button type="button" class="corazon" data-id="${p.id}" aria-pressed="${f}" aria-label="${f ? 'Quitar de' : 'Guardar en'} favoritos: ${p.nombre}">${iconoCorazon}</button>
+    <div class="cuerpo">
+      <button type="button" class="ver" data-id="${p.id}">
+        <span class="marco" style="--f:${p.fondo}">${dibujo(p.arte, p.colores[0][1])}</span>
+        <span class="datos">
+          <span class="cat">${nombreCat(p.cat)}</span>
+          <span class="nombre">${p.nombre}</span>
+          <span class="desc">${p.desc}</span>
+          <span class="precio">${plata.format(p.precio)}</span>
+        </span>
+      </button>
+    </div>
+  </article>`;
+}
+const esqueleto = i => `<div class="tarjeta esqueleto" style="--i:${i}" aria-hidden="true"><div class="cuerpo"><div class="marco"></div><div class="linea"></div><div class="linea"></div></div></div>`;
+const FRASES = ['Recortando fomix…','Calentando la plancha…','Pegando los pétalos…'];
+let frase = 0, reloj;
+
+function pintar(){
+  clearInterval(reloj);
+  const conteo = $('#conteo');
+  if (est.modo === 'cargando'){
+    conteo.textContent = 'Cargando…';
+    zona.innerHTML = `<div class="cargador" role="status"><span class="bolitas" aria-hidden="true"><i style="--c:#FF7A9C"></i><i style="--c:#FFC93C"></i><i style="--c:#5CC8E8"></i></span><span id="frase">${FRASES[0]}</span></div>
+      <div class="rejilla">${Array.from({length:6}, (_,i) => esqueleto(i)).join('')}</div>`;
+    reloj = setInterval(() => { const el = $('#frase'); if (el) el.textContent = FRASES[++frase % FRASES.length]; }, 1100);
+    return;
+  }
+  if (est.modo === 'error'){
+    conteo.textContent = '';
+    zona.innerHTML = `<div class="aviso clay" role="alert">${dibujo('nube','#B8C4D6')}<h3>No pudimos cargar el catálogo</h3><p>Revisa tu conexión a internet e inténtalo otra vez.</p><button type="button" class="btn btn--rosa" data-accion="reintentar">Reintentar</button></div>`;
+    return;
+  }
+  const lista = est.modo === 'vacio' ? [] : filtrados();
+  conteo.textContent = lista.length === 1 ? '1 producto' : `${lista.length} productos`;
+  if (!lista.length){
+    const motivo = est.modo === 'vacio' ? 'Pronto subiremos productos nuevos. Vuelve en unos días.'
+      : est.soloFav && !favs.size ? 'Toca el corazón de un producto para guardarlo aquí.'
+      : 'Prueba con otra palabra o mira todas las categorías.';
+    zona.innerHTML = `<div class="aviso clay">${dibujo('caja','#E9D8C8')}<h3>${est.modo === 'vacio' ? 'Aún no hay productos' : 'No encontramos nada'}</h3><p></p>${est.modo === 'vacio' ? '' : '<button type="button" class="btn btn--rosa" data-accion="limpiar">Ver todo el catálogo</button>'}</div>`;
+    zona.querySelector('.aviso p').textContent = motivo;
+    return;
+  }
+  zona.innerHTML = `<div class="rejilla">${lista.map(tarjeta).join('')}</div>`;
+}
+function cargar(ms){
+  est.modo = 'cargando'; pintar();
+  setTimeout(() => { est.modo = 'normal'; pintar(); marcarPanel('normal'); }, ms);
+}
+
+zona.addEventListener('click', e => {
+  const c = e.target.closest('.corazon'); if (c) return alternarFav(c.dataset.id, c);
+  const v = e.target.closest('.ver'); if (v) return abrir(v.dataset.id, v);
+  const a = e.target.closest('[data-accion]'); if (!a) return;
+  if (a.dataset.accion === 'reintentar') cargar(1200);
+  if (a.dataset.accion === 'limpiar'){
+    est.cat = ''; est.q = ''; est.soloFav = false; $('#buscar').value = '';
+    bFav.setAttribute('aria-pressed', false);
+    document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.cat === ''));
+    pintar();
+  }
+});
+
+/* Inclinación suave de las tarjetas con el ratón */
+zona.addEventListener('pointermove', e => {
+  if (reducir.matches || e.pointerType !== 'mouse') return;
+  const t = e.target.closest('.tarjeta:not(.esqueleto)'); if (!t) return;
+  const r = t.getBoundingClientRect(), c = t.querySelector('.cuerpo');
+  c.style.setProperty('--ry', `${(((e.clientX - r.left)/r.width) - .5) * 10}deg`);
+  c.style.setProperty('--rx', `${(.5 - ((e.clientY - r.top)/r.height)) * 10}deg`);
+});
+zona.addEventListener('pointerout', e => {
+  const t = e.target.closest('.tarjeta'); if (!t || t.contains(e.relatedTarget)) return;
+  const c = t.querySelector('.cuerpo'); c.style.removeProperty('--rx'); c.style.removeProperty('--ry');
+});
+
+/* ---------- Panel de estados ---------- */
+function marcarPanel(m){ document.querySelectorAll('.panel button').forEach(b => b.setAttribute('aria-pressed', b.dataset.estado === m)); }
+document.querySelector('.panel').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  est.modo = b.dataset.estado; marcarPanel(est.modo); pintar();
+  $('#catalogo').scrollIntoView();
+});
+
+/* ---------- Ficha de producto ---------- */
+let origen = null, abierta = null;
+function abrir(id, desde){
+  if (!PRODUCTOS.some(p => p.id === id)) return;
+  origen = desde || null;
+  if (location.hash !== '#' + id) location.hash = id; else mostrar(id);
+}
+function mostrar(id){
+  const p = PRODUCTOS.find(x => x.id === id);
+  if (!p){ cerrarFicha(); return; }
+  cerrarFicha(true);
+  let color = 0, cant = 1;
+  const velo = document.createElement('div');
+  velo.className = 'velo';
+  velo.innerHTML = `<div class="ficha clay" role="dialog" aria-modal="true" aria-labelledby="f-titulo">
+    <button type="button" class="btn cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="marco" style="--f:${p.fondo}" id="f-arte">${dibujo(p.arte, p.colores[0][1])}</div>
+    <div class="info">
+      <span class="pastilla"><i style="--c:${colorCat(p.cat)}"></i>${nombreCat(p.cat)}</span>
+      <h2 id="f-titulo">${p.nombre}</h2>
+      <p class="precio">${plata.format(p.precio)}</p>
+      <p class="texto">${p.desc}</p>
+      <span class="pastilla"><i style="--c:${p.stock === 'disponible' ? '#3BB273' : '#FFB703'}"></i>${p.stock === 'disponible' ? 'Disponible' : 'Bajo pedido, unos 3 días'}</span>
+      <div class="grupo">
+        <span class="etq" id="f-color">Color: <span id="f-color-n">${p.colores[0][0]}</span></span>
+        <div class="muestras" role="radiogroup" aria-labelledby="f-color">
+          ${p.colores.map(([n,c],i) => `<button type="button" class="muestra" role="radio" style="--c:${c}" aria-checked="${i===0}" tabindex="${i===0?0:-1}" aria-label="${n}" data-i="${i}"></button>`).join('')}
+        </div>
+      </div>
+      <div class="grupo">
+        <span class="etq" id="f-cant">Cantidad</span>
+        <div class="contador" role="group" aria-labelledby="f-cant">
+          <button type="button" class="btn" data-paso="-1" aria-label="Quitar uno">−</button>
+          <output id="f-num" aria-live="polite">1</output>
+          <button type="button" class="btn" data-paso="1" aria-label="Agregar uno">+</button>
+        </div>
+      </div>
+      <div class="botones">
+        <button type="button" class="btn btn--wa" data-accion="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>Pedir por WhatsApp</button>
+        <button type="button" class="btn" data-accion="copiar">Copiar enlace</button>
+        <button type="button" class="btn corazon-ficha" data-accion="fav" aria-pressed="${favs.has(p.id)}">${iconoCorazon}<span>${favs.has(p.id) ? 'Guardado' : 'Guardar'}</span></button>
+      </div>
+    </div>
+  </div>`;
+  document.body.append(velo);
+  document.body.style.overflow = 'hidden';
+  abierta = { velo, id };
+  const ficha = velo.querySelector('.ficha');
+  velo.querySelector('.cerrar').focus();
+
+  const ponerColor = i => {
+    color = i;
+    velo.querySelectorAll('.muestra').forEach((m,j) => { m.setAttribute('aria-checked', j===i); m.tabIndex = j===i ? 0 : -1; });
+    $('#f-color-n').textContent = p.colores[i][0];
+    const arte = $('#f-arte'); arte.innerHTML = dibujo(p.arte, p.colores[i][1]);
+    arte.classList.remove('cambio'); void arte.offsetWidth; arte.classList.add('cambio');
+  };
+  velo.addEventListener('click', e => {
+    if (e.target === velo || e.target.closest('.cerrar')) return cerrarConHistoria();
+    const m = e.target.closest('.muestra'); if (m) return ponerColor(+m.dataset.i);
+    const s = e.target.closest('[data-paso]');
+    if (s){ cant = Math.min(50, Math.max(1, cant + +s.dataset.paso)); const o = $('#f-num'); o.textContent = cant;
+      if (!reducir.matches){ o.classList.remove('salto'); void o.offsetWidth; o.classList.add('salto'); } return; }
+    const a = e.target.closest('[data-accion]'); if (!a) return;
+    if (a.dataset.accion === 'wa'){
+      const total = plata.format(p.precio * cant);
+      avisar('En la tienda real se abrirá WhatsApp con este mensaje:', `Hola, quiero ${cant} × ${p.nombre} (${p.colores[color][0]}), total ${total}.`);
+    }
+    if (a.dataset.accion === 'copiar'){
+      const url = location.href.split('#')[0] + '#' + p.id;
+      Promise.resolve().then(() => navigator.clipboard.writeText(url)).then(() => avisar('Enlace copiado', 'Compártelo para mostrar este producto.'), () => avisar('No se pudo copiar', url));
+    }
+    if (a.dataset.accion === 'fav'){
+      alternarFav(p.id, a); const on = favs.has(p.id);
+      a.setAttribute('aria-pressed', on); a.querySelector('span').textContent = on ? 'Guardado' : 'Guardar';
+    }
+  });
+  velo.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ e.preventDefault(); return cerrarConHistoria(); }
+    if (e.target.classList.contains('muestra') && /Arrow(Left|Right|Up|Down)/.test(e.key)){
+      e.preventDefault(); const d = /Right|Down/.test(e.key) ? 1 : -1;
+      ponerColor((color + d + p.colores.length) % p.colores.length); velo.querySelectorAll('.muestra')[color].focus();
+    }
+    if (e.key === 'Tab'){
+      const f = [...ficha.querySelectorAll('button:not([tabindex="-1"]), [href]')];
+      const prim = f[0], ult = f[f.length-1];
+      if (e.shiftKey && document.activeElement === prim){ e.preventDefault(); ult.focus(); }
+      else if (!e.shiftKey && document.activeElement === ult){ e.preventDefault(); prim.focus(); }
+    }
+  });
+}
+let empujada = false;
+function cerrarConHistoria(){
+  if (empujada){ empujada = false; history.back(); } else { location.hash = 'catalogo'; }
+}
+function cerrarFicha(inmediato){
+  if (!abierta) return;
+  const { velo, id } = abierta; abierta = null;
+  document.body.style.overflow = '';
+  if (inmediato || reducir.matches) velo.remove();
+  else { velo.classList.add('cerrando'); setTimeout(() => velo.remove(), 250); }
+  const destino = origen && document.contains(origen) ? origen : document.querySelector(`.ver[data-id="${id}"]`);
+  if (destino) destino.focus({preventScroll:true});
+  origen = null;
+}
+function ruta(){
+  const id = location.hash.slice(1);
+  if (PRODUCTOS.some(p => p.id === id)){ if (!abierta || abierta.id !== id) mostrar(id); }
+  else cerrarFicha();
+}
+addEventListener('hashchange', () => ruta());
+document.addEventListener('click', e => { const v = e.target.closest('.ver'); if (v && location.hash.slice(1) !== v.dataset.id) empujada = true; }, true);
+
+/* ---------- Inicio ---------- */
+contarFavs(false);
+cargar(reducir.matches ? 300 : 1400);
+ruta();
+}
+</script>
+</body>
+</html>
