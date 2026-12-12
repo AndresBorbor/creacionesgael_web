@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { IconoCorazon, IconoFlor, IconoLupa } from "./Iconos";
+import { useTema } from "../hooks/useTema";
+import { IconoCorazon, IconoFlor, IconoLuna, IconoLupa, IconoSol } from "./Iconos";
 
 interface Props {
   busqueda: string;
@@ -12,6 +13,7 @@ interface Props {
 export function Encabezado({ busqueda, onBusqueda, soloFavoritos, onSoloFavoritos, totalFavoritos }: Props) {
   const [compacto, setCompacto] = useState(false);
   const [salto, setSalto] = useState(0);
+  const { oscuro, alternar } = useTema();
 
   useEffect(() => {
     const alDesplazar = () => setCompacto(window.scrollY > 24);
@@ -45,6 +47,16 @@ export function Encabezado({ busqueda, onBusqueda, soloFavoritos, onSoloFavorito
             />
             <IconoLupa />
           </label>
+          <button
+            type="button"
+            className="btn btn--icono tema-boton"
+            aria-pressed={oscuro}
+            aria-label={oscuro ? "Usar modo claro" : "Usar modo oscuro"}
+            onClick={alternar}
+          >
+            <IconoSol />
+            <IconoLuna />
+          </button>
           <button
             type="button"
             className="btn btn--icono fav-cabecera"

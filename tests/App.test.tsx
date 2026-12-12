@@ -226,3 +226,24 @@ describe("ficha del producto", () => {
     expect(await screen.findByRole("img", { name: "Flor de fomix (sin foto)" })).toBeInTheDocument();
   });
 });
+
+describe("tema", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    delete document.documentElement.dataset.tema;
+    vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("cambia a oscuro y lo recuerda", async () => {
+    const usuario = userEvent.setup();
+    render(<App />);
+    const boton = screen.getByRole("button", { name: "Usar modo oscuro" });
+    expect(document.documentElement.dataset.tema).toBeUndefined();
+    await usuario.click(boton);
+    expect(document.documentElement.dataset.tema).toBe("oscuro");
+    expect(localStorage.getItem("cg-tema")).toBe("oscuro");
+    await usuario.click(screen.getByRole("button", { name: "Usar modo claro" }));
+    expect(document.documentElement.dataset.tema).toBe("claro");
+  });
+});

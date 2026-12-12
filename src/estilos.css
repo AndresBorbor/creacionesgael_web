@@ -1,6 +1,6 @@
 /* Creaciones Gael: estilo de arcilla (claymorphism) para manualidades en fomix */
 :root {
-  color-scheme: light only;
+  color-scheme: light dark;
   --bg: light-dark(#fbeff2, #2b1f24);
   --bg2: light-dark(#f5e1e7, #33252b);
   --clay: light-dark(#fff8fa, #3b2b31);
@@ -21,7 +21,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { color-scheme: light only; background: #fbeff2; scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -101,6 +101,13 @@ button { cursor: pointer; }
 .buscador svg { position: absolute; left: 14px; top: 13px; width: 22px; height: 22px; color: var(--soft); transition: transform 0.4s var(--muelle); }
 .buscador input:focus + svg { transform: rotate(-15deg) scale(1.15); color: var(--rosa); }
 .fav-cabecera { order: 2; }
+.tema-boton { order: 2; position: relative; }
+.tema-boton svg { position: absolute; inset: 0; margin: auto; transition: transform 0.55s var(--muelle), opacity 0.3s; }
+.tema-boton .luna { transform: rotate(-90deg) scale(0.3); opacity: 0; }
+.tema-boton[aria-pressed="true"] .sol { transform: rotate(90deg) scale(0.3); opacity: 0; }
+.tema-boton[aria-pressed="true"] .luna { transform: none; opacity: 1; }
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="oscuro"] { color-scheme: dark; }
 .fav-cabecera[aria-pressed="true"] { background: var(--rosa-fondo); color: #fff; }
 .fav-cabecera .num {
   position: absolute;

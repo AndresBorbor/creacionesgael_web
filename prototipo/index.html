@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light only">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBEFF2">
 <title>Creaciones Gael prototipo</title>
+<script>try{const t=localStorage.getItem("cg-tema");if(t==="claro"||t==="oscuro")document.documentElement.dataset.tema=t}catch{}</script>
 <meta name="claude:search" content="Prototipo visual de la tienda web de Creaciones Gael, manualidades en fomix. Muestra un catálogo con filtros, búsqueda, favoritos y una ficha de producto para pedir por WhatsApp. Estilo claymorphism: superficies suaves y abultadas como arcilla, con microinteracciones y animaciones fluidas, en una paleta de rosado pastel suave con neutros cálidos. Parecido a una tienda en línea o catálogo de manualidades.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:light only;
+  color-scheme:light dark;
   --bg:light-dark(#FBEFF2,#2B1F24);
   --bg2:light-dark(#F5E1E7,#33252B);
   --clay:light-dark(#FFF8FA,#3B2B31);
@@ -29,8 +31,9 @@
   --muelle:cubic-bezier(.34,1.56,.64,1);
   --suave:cubic-bezier(.22,1,.36,1);
 }
-:root,:root[data-theme],html,body{color-scheme:light only !important}
-html{background:#FBEFF2 !important}
+:root[data-tema=claro]{color-scheme:light}
+:root[data-tema=oscuro]{color-scheme:dark}
+html{background:var(--bg)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -81,7 +84,14 @@ header.compacto{padding:8px 0}
 .fav-cabecera[aria-pressed=true]{background:var(--rosa-fondo);color:#fff}
 .salto{animation:salto .5s var(--muelle)}
 @keyframes salto{40%{transform:scale(1.35)}}
-@media(min-width:760px){.buscador{order:1}.fav-cabecera{order:2}}
+.tema-boton{order:2;width:48px;padding:0}
+.tema-boton svg{position:absolute;inset:0;margin:auto;transition:transform .55s var(--muelle),opacity .3s}
+.tema-boton .luna{transform:rotate(-90deg) scale(.3);opacity:0}
+.tema-boton[aria-pressed=true] .sol{transform:rotate(90deg) scale(.3);opacity:0}
+.tema-boton[aria-pressed=true] .luna{transform:none;opacity:1}
+.tema-boton:active svg{transition-duration:.15s}
+body{transition:background-color .45s ease,color .45s ease}
+@media(min-width:760px){.buscador{order:1}.fav-cabecera,.tema-boton{order:2}}
 
 /* Portada */
 .portada{display:grid;gap:clamp(16px,3vw,40px);align-items:center;grid-template-columns:minmax(0,1fr);padding:clamp(16px,3vw,40px) 0 clamp(24px,4vw,56px)}
@@ -245,6 +255,10 @@ footer b{color:var(--ink);font-family:Fredoka,sans-serif;font-weight:600;font-si
         <input id="buscar" type="search" placeholder="Busca flores, fiestas, regalos…" autocomplete="off" maxlength="60">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>
       </label>
+      <button id="tema" class="btn tema-boton" type="button" aria-pressed="false" aria-label="Usar modo oscuro">
+        <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
       <button id="soloFav" class="btn fav-cabecera" type="button" aria-pressed="false" aria-label="Ver solo mis favoritos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
         <span class="num" id="numFav" aria-hidden="true">0</span>
@@ -510,6 +524,24 @@ $('#chips').addEventListener('click', e => {
 let espera;
 $('#buscar').addEventListener('input', e => { clearTimeout(espera); espera = setTimeout(() => { est.q = e.target.value; pintar(); }, 220); });
 $('#buscar').addEventListener('keydown', e => { if (e.key === 'Enter') $('#catalogo').scrollIntoView(); });
+// Tema: sigue al equipo hasta que la persona elige a mano; la elección se recuerda
+const raiz = document.documentElement, mqOscuro = matchMedia('(prefers-color-scheme: dark)'), bTema = $('#tema');
+let temaElegido = null;
+try { const t = localStorage.getItem('cg-tema'); if (t === 'claro' || t === 'oscuro') temaElegido = t; } catch {}
+function aplicarTema() {
+  if (temaElegido) raiz.dataset.tema = temaElegido; else delete raiz.dataset.tema;
+  const oscuro = temaElegido ? temaElegido === 'oscuro' : mqOscuro.matches;
+  bTema.setAttribute('aria-pressed', oscuro);
+  bTema.setAttribute('aria-label', oscuro ? 'Usar modo claro' : 'Usar modo oscuro');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', oscuro ? '#2B1F24' : '#FBEFF2');
+}
+bTema.addEventListener('click', () => {
+  temaElegido = bTema.getAttribute('aria-pressed') === 'true' ? 'claro' : 'oscuro';
+  try { localStorage.setItem('cg-tema', temaElegido); } catch {}
+  aplicarTema();
+});
+mqOscuro.addEventListener('change', aplicarTema);
+aplicarTema();
 const bFav = $('#soloFav');
 bFav.addEventListener('click', () => {
   est.soloFav = !est.soloFav; bFav.setAttribute('aria-pressed', est.soloFav);

@@ -8,6 +8,11 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./estilos.css";
+import { aplicarTema, leerTemaGuardado } from "./hooks/useTema";
+
+// Aplica el tema guardado antes de pintar, para evitar un parpadeo
+const guardado = leerTemaGuardado();
+aplicarTema(guardado, guardado === "oscuro");
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
