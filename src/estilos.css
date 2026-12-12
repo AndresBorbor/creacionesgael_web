@@ -385,12 +385,29 @@ button { cursor: pointer; }
 .botones .btn--wa { flex: 1 1 220px; }
 
 /* Avisos cortos */
-.tostadas { position: fixed; left: 50%; bottom: 20px; z-index: 60; translate: -50% 0; display: grid; gap: 8px; width: min(440px, calc(100% - 32px)); pointer-events: none; }
+/* Móvil: abajo y centrados (zona del pulgar). Escritorio: arriba a la derecha, bajo la cabecera. */
+.tostadas {
+  --entrada: 0 20px;
+  --salida: 0 10px;
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 60; translate: -50% 0;
+  display: grid; gap: 8px; width: min(440px, calc(100% - 32px)); pointer-events: none;
+}
 .tostada { padding: 12px 16px; font-weight: 700; animation: tostada 0.5s var(--muelle) both; }
-.tostada.fuera { animation: tostadaFuera 0.3s ease both; }
+.tostada.fuera { animation: tostadaFuera 0.3s ease-in both; }
 .tostada small { display: block; font-weight: 600; color: var(--soft); }
-@keyframes tostada { from { opacity: 0; transform: translateY(20px) scale(0.9); } }
-@keyframes tostadaFuera { to { opacity: 0; transform: translateY(10px) scale(0.95); } }
+@keyframes tostada { from { opacity: 0; translate: var(--entrada); scale: 0.92; } }
+@keyframes tostadaFuera { to { opacity: 0; translate: var(--salida); scale: 0.95; } }
+@media (min-width: 860px) {
+  .tostadas {
+    --entrada: 24px 0;
+    --salida: 16px 0;
+    /* 96px = alto de la cabecera sticky; alineados al borde derecho de .envoltura */
+    top: calc(96px + 12px + env(safe-area-inset-top, 0px));
+    right: max((100vw - 1240px) / 2, 16px, 4vw);
+    left: auto; bottom: auto; translate: none;
+    width: min(360px, calc(100% - 40px));
+  }
+}
 
 .pie { margin-top: clamp(40px, 6vw, 72px); padding: 28px 0; background: var(--bg2); }
 .pie .envoltura { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--soft); font-weight: 600; }
