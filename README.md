@@ -6,11 +6,33 @@ Muestra los productos que la dueña registra por WhatsApp, leyendo la API
 
 ## Qué hace
 
-- Lista los productos con foto, nombre, descripción y precio (destacados primero).
-- Filtra por categoría y busca por texto (sin importar tildes).
-- Botón "Ver más productos" para cargar la siguiente página.
-- Al tocar un producto se abre su detalle con todas sus fotos y, si configuras el
-  número, un botón **Pedir por WhatsApp** con el producto ya escrito en el mensaje.
+- Portada con piezas de fomix que flotan y rebotan al tocarlas.
+- Catálogo con foto, nombre, descripción y precio (destacados primero), por páginas.
+- Filtro por categoría y búsqueda por texto (sin importar tildes).
+- Favoritos con el corazón de cada tarjeta. Se guardan en el navegador, sin cuenta.
+- Ficha de cada producto con todas sus fotos, disponibilidad, cantidad y el botón
+  **Pedir por WhatsApp**, que abre el chat con el pedido ya escrito y el enlace del producto.
+- Cada producto tiene su propio enlace (`?producto=<id>`) para compartirlo; el botón
+  "atrás" del teléfono cierra la ficha.
+- Estados cuidados: carga con tarjetas de muestra, lista vacía y error con botón para reintentar.
+
+## Diseño
+
+Estilo de arcilla (*claymorphism*): superficies suaves y abultadas con sombras
+interiores, colores de fomix (durazno, rosado, amarillo) y letras redondeadas
+(Fredoka para títulos, Nunito para el texto). Las microinteracciones hacen que se
+sienta viva: botones que se aplastan al presionarlos, tarjetas que se inclinan con el
+ratón, chispas al guardar un favorito y la ficha que se abre con un rebote.
+
+- Móvil primero: dos columnas en el teléfono y la ficha sale desde abajo como una hoja.
+- Accesible: botones reales, foco visible, la ficha atrapa el foco, se cierra con Escape
+  y devuelve el foco a la tarjeta; textos con contraste suficiente.
+- Si el sistema pide menos movimiento (`prefers-reduced-motion`), las animaciones se apagan.
+- Modo oscuro automático según el sistema.
+- Las fuentes vienen incluidas (`@fontsource`), sin llamar a Google Fonts.
+
+El prototipo visual (una sola página HTML con productos de ejemplo) está en
+`prototipo/index.html`. Se abre directo en el navegador, sin instalar nada.
 
 ## Tecnología
 
@@ -32,7 +54,7 @@ Pruebas: `npm test` · Tipos: `npm run typecheck` · Compilar: `npm run build`
 | Variable | Para qué sirve |
 | --- | --- |
 | `VITE_API_URL` | URL de la API |
-| `VITE_WHATSAPP_NUMERO` | Número de la tienda para el botón de WhatsApp (sin `+`). Vacío = sin botón |
+| `VITE_WHATSAPP_NUMERO` | Número de la tienda para el botón de WhatsApp (sin `+`). Vacío = sin botón ni selector de cantidad |
 
 Todo lo que empieza con `VITE_` queda visible en el navegador, así que aquí nunca van claves.
 
@@ -48,10 +70,21 @@ Todo lo que empieza con `VITE_` queda visible en el navegador, así que aquí nu
 
 ```
 src/
-  App.tsx                     estado del catálogo: filtros, páginas, detalle
+  App.tsx                     estado del catálogo: filtros, páginas, favoritos, ficha
   api.ts                      llamadas a la API
-  formato.ts                  precio en dólares y enlace de WhatsApp
-  components/                 encabezado, filtros, tarjeta, detalle e imagen
-  estilos.css                 estilos
+  ruta.ts                     enlace propio de cada producto (?producto=id)
+  formato.ts                  precio en dólares, búsqueda sin tildes y enlace de WhatsApp
+  hooks/                      favoritos, avisos y "menos movimiento"
+  components/
+    Encabezado.tsx            logo, buscador y favoritos
+    Portada.tsx               portada animada y pasos para pedir
+    Categorias.tsx            filtros por categoría
+    TarjetaProducto.tsx       tarjeta del catálogo
+    DetalleProducto.tsx       ficha del producto
+    Estados.tsx               cargando, vacío y error
+    Avisos.tsx                mensajes cortos abajo
+    Dibujos.tsx, Iconos.tsx   ilustraciones y iconos en SVG
+  estilos.css                 estilos (arcilla, animaciones, modo oscuro)
+prototipo/index.html          prototipo visual independiente
 tests/                        pruebas
 ```

@@ -2,7 +2,14 @@ import type { Categoria, Pagina, Producto } from "./types";
 
 const API_URL = (import.meta.env.VITE_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
 
-export class ErrorApi extends Error {}
+export class ErrorApi extends Error {
+  constructor(
+    mensaje: string,
+    readonly estado?: number,
+  ) {
+    super(mensaje);
+  }
+}
 
 async function pedir<T>(ruta: string, signal?: AbortSignal): Promise<T> {
   let respuesta: Response;
@@ -15,6 +22,7 @@ async function pedir<T>(ruta: string, signal?: AbortSignal): Promise<T> {
   if (!respuesta.ok) {
     throw new ErrorApi(
       respuesta.status === 404 ? "No encontramos lo que buscabas." : "Algo salió mal. Intenta de nuevo.",
+      respuesta.status,
     );
   }
   return (await respuesta.json()) as T;
@@ -34,6 +42,10 @@ export function obtenerProductos(filtro: FiltroProductos, signal?: AbortSignal) 
   params.set("pagina", String(filtro.pagina ?? 1));
   params.set("limite", String(filtro.limite ?? 12));
   return pedir<Pagina<Producto>>(`/api/productos?${params}`, signal);
+}
+
+export function obtenerProducto(id: string, signal?: AbortSignal) {
+  return pedir<Producto>(`/api/productos/${encodeURIComponent(id)}`, signal);
 }
 
 export function obtenerCategorias(signal?: AbortSignal) {
