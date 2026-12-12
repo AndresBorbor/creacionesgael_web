@@ -238,6 +238,21 @@ button { cursor: pointer; }
 .nombre { font-family: var(--titulos); font-weight: 600; font-size: 1.12rem; line-height: 1.15; }
 .desc { color: var(--soft); font-size: 0.92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .precio { font-family: var(--titulos); font-weight: 700; font-size: 1.3rem; margin-top: 4px; }
+/* Aviso de stock en la tarjeta: pocas unidades o agotado (se hace bajo pedido) */
+.stock {
+  align-self: flex-start;
+  justify-self: start;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--rosa);
+  background: var(--clay2);
+  box-shadow: inset 0 2px 4px var(--lo), inset 0 -2px 3px var(--hi);
+}
+.stock--agotado { color: var(--soft); }
 .sello {
   position: absolute;
   top: 18px;

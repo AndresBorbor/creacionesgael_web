@@ -15,6 +15,13 @@ interface Props {
 
 const COLORES_CHISPA = ["#E3A1B4", "#F3D2B3", "#EBD9CC", "#CFA3B8"];
 
+/** Aviso corto para la tarjeta: sin control de stock (null) no se muestra nada. */
+export function avisoStock(stock: number | null): string | null {
+  if (stock === null || stock > 3) return null;
+  if (stock === 0) return "Agotado · bajo pedido";
+  return stock === 1 ? "¡Queda 1!" : `¡Quedan ${stock}!`;
+}
+
 export function TarjetaProducto({ producto, indice, favorito, onVer, onFavorito }: Props) {
   const cuerpo = useRef<HTMLDivElement>(null);
   const reducido = useMovimientoReducido();
@@ -75,6 +82,11 @@ export function TarjetaProducto({ producto, indice, favorito, onVer, onFavorito 
             <span className="nombre">{producto.nombre}</span>
             <span className="desc">{producto.descripcion}</span>
             <span className="precio">{formatearPrecio(producto.precio)}</span>
+            {avisoStock(producto.stock) && (
+              <span className={`stock${producto.stock === 0 ? " stock--agotado" : ""}`}>
+                {avisoStock(producto.stock)}
+              </span>
+            )}
           </span>
         </button>
       </div>
