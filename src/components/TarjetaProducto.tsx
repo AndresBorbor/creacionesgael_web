@@ -31,10 +31,13 @@ export function TarjetaProducto({ producto, indice, favorito, onVer, onFavorito 
   const inclinar = (e: PointerEvent<HTMLElement>) => {
     if (reducido || e.pointerType !== "mouse" || !cuerpo.current) return;
     const r = e.currentTarget.getBoundingClientRect();
+    cuerpo.current.classList.add("inclinada");
     cuerpo.current.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 10}deg`);
     cuerpo.current.style.setProperty("--rx", `${(0.5 - (e.clientY - r.top) / r.height) * 10}deg`);
   };
+  // Al salir vuelve a plano y queda sin transformación (nítido)
   const enderezar = () => {
+    cuerpo.current?.classList.remove("inclinada");
     cuerpo.current?.style.removeProperty("--rx");
     cuerpo.current?.style.removeProperty("--ry");
   };

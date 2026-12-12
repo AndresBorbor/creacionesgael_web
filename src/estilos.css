@@ -202,7 +202,10 @@ button { cursor: pointer; }
 .rejilla { display: grid; gap: clamp(14px, 2vw, 24px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
 @media (max-width: 560px) { .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.tarjeta { position: relative; perspective: 900px; animation: aparecer 0.6s var(--suave) both; animation-delay: calc(var(--i, 0) * 55ms); }
+/* Sin perspective ni transformación permanente en la tarjeta: si no, el navegador la pinta en
+   una capa aparte en posición fraccional y el corazón y los textos se ven pixelados.
+   "backwards" mantiene oculta la tarjeta durante su retraso y no deja nada al terminar. */
+.tarjeta { position: relative; animation: aparecer 0.6s var(--suave) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
 @keyframes aparecer { from { opacity: 0; transform: translateY(22px) scale(0.94); } }
 .tarjeta .cuerpo {
   height: 100%;
@@ -212,9 +215,10 @@ button { cursor: pointer; }
   border-radius: var(--r);
   background: var(--clay);
   box-shadow: 0 18px 30px -14px var(--sd), inset 0 -7px 14px var(--lo), inset 0 7px 12px var(--hi);
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.5s var(--suave), box-shadow 0.4s;
 }
+/* La inclinación 3D solo existe mientras el ratón se mueve sobre la tarjeta */
+.tarjeta .cuerpo.inclinada { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .tarjeta:hover .cuerpo { box-shadow: 0 26px 36px -16px var(--sd), inset 0 -7px 14px var(--lo), inset 0 7px 12px var(--hi); }
 .ver { all: unset; cursor: pointer; display: flex; flex-direction: column; flex: 1; border-radius: 22px; }
 .ver:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
@@ -312,14 +316,14 @@ button { cursor: pointer; }
 .bolitas i:nth-child(2) { animation-delay: 0.15s; }
 .bolitas i:nth-child(3) { animation-delay: 0.3s; }
 @keyframes bote { from { transform: translateY(4px) scale(1.15, 0.85); } to { transform: translateY(-14px) scale(0.95, 1.05); } }
-.aviso { display: grid; justify-items: center; text-align: center; gap: 10px; padding: clamp(24px, 5vw, 48px) 20px; animation: aparecer 0.6s var(--suave) both; }
+.aviso { display: grid; justify-items: center; text-align: center; gap: 10px; padding: clamp(24px, 5vw, 48px) 20px; animation: aparecer 0.6s var(--suave) backwards; }
 .aviso svg { width: min(200px, 60%); }
 .aviso h3 { font-size: 1.6rem; }
 .aviso p { margin: 0 0 8px; color: var(--soft); max-width: 42ch; }
 .centrado { display: flex; justify-content: center; margin: 2rem 0; }
 
 /* Ficha de producto: ventana en escritorio, hoja desde abajo en el teléfono */
-.velo { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; background: rgba(61, 42, 49, 0.38); animation: velo 0.3s ease both; }
+.velo { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; background: rgba(61, 42, 49, 0.38); animation: velo 0.3s ease backwards; }
 @keyframes velo { from { opacity: 0; } }
 .velo.cerrando { animation: veloFuera 0.22s ease both; }
 @keyframes veloFuera { to { opacity: 0; } }
@@ -333,7 +337,9 @@ button { cursor: pointer; }
   gap: 20px;
   padding: 18px;
   grid-template-columns: minmax(0, 1fr);
-  animation: abrir 0.55s var(--muelle) both;
+  /* "backwards" y no "both": al terminar no queda ninguna transformación aplicada, así el
+     navegador no deja la ficha en una capa aparte (los iconos se verían pixelados). */
+  animation: abrir 0.55s var(--muelle) backwards;
 }
 @keyframes abrir { from { opacity: 0; transform: translateY(40px) scale(0.9); } }
 .cerrando .ficha { animation: cerrar 0.22s ease both; }
@@ -392,7 +398,7 @@ button { cursor: pointer; }
   position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 60; translate: -50% 0;
   display: grid; gap: 8px; width: min(440px, calc(100% - 32px)); pointer-events: none;
 }
-.tostada { padding: 12px 16px; font-weight: 700; animation: tostada 0.5s var(--muelle) both; }
+.tostada { padding: 12px 16px; font-weight: 700; animation: tostada 0.5s var(--muelle) backwards; }
 .tostada.fuera { animation: tostadaFuera 0.3s ease-in both; }
 .tostada small { display: block; font-weight: 600; color: var(--soft); }
 @keyframes tostada { from { opacity: 0; translate: var(--entrada); scale: 0.92; } }
