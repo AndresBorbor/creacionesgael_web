@@ -1,6 +1,6 @@
 /* Creaciones Gael: estilo de arcilla (claymorphism) para manualidades en fomix */
 :root {
-  color-scheme: light dark;
+  color-scheme: light only;
   --bg: light-dark(#fbeff2, #2b1f24);
   --bg2: light-dark(#f5e1e7, #33252b);
   --clay: light-dark(#fff8fa, #3b2b31);
@@ -21,7 +21,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { color-scheme: light only; background: #fbeff2; scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
   margin: 0;
   background: var(--bg);

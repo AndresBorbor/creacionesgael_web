@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Creaciones Gael prototipo</title>
 <meta name="claude:search" content="Prototipo visual de la tienda web de Creaciones Gael, manualidades en fomix. Muestra un catálogo con filtros, búsqueda, favoritos y una ficha de producto para pedir por WhatsApp. Estilo claymorphism: superficies suaves y abultadas como arcilla, con microinteracciones y animaciones fluidas, en una paleta de rosado pastel suave con neutros cálidos. Parecido a una tienda en línea o catálogo de manualidades.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:light dark;
+  color-scheme:light only;
   --bg:light-dark(#FBEFF2,#2B1F24);
   --bg2:light-dark(#F5E1E7,#33252B);
   --clay:light-dark(#FFF8FA,#3B2B31);
@@ -28,8 +29,8 @@
   --muelle:cubic-bezier(.34,1.56,.64,1);
   --suave:cubic-bezier(.22,1,.36,1);
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme],html,body{color-scheme:light only !important}
+html{background:#FBEFF2 !important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
