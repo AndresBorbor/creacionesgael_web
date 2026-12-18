@@ -88,3 +88,19 @@ src/
 prototipo/index.html          prototipo visual independiente
 tests/                        pruebas
 ```
+
+## Docker
+
+`Dockerfile` con dos etapas: `dev` (servidor de Vite) y `prod` (nginx sin privilegios en el
+puerto 8080, con las mismas cabeceras de seguridad que `vercel.json`). `VITE_API_URL` y
+`VITE_WHATSAPP_NUMERO` se pasan como argumentos de compilación porque quedan dentro del
+JavaScript:
+
+```bash
+docker build --target prod --build-arg VITE_API_URL=https://api.ejemplo.com -t creacionesgael/web .
+docker run -p 8080:8080 creacionesgael/web
+```
+
+`CSP_CONNECT_EXTRA` y `CSP_IMG_EXTRA` añaden orígenes a la CSP (solo en local, para la API y
+el Storage por http). Para todo junto: `npm run docker:up` en el
+[espacio de trabajo](https://github.com/AndresBorbor/creacionesgael).

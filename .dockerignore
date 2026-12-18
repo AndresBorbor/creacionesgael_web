@@ -1,0 +1,16 @@
+# Solo entra a la imagen lo necesario para compilar: nunca .env ni dependencias del host
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.example
+.git
+.github
+.vercel
+prototipo
+*.log
+*.md
+*.tsbuildinfo
+Dockerfile
+.dockerignore
