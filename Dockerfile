@@ -39,7 +39,7 @@ COPY . .
 RUN npm run build
 
 # ---------- producción ----------
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS prod
+FROM nginxinc/nginx-unprivileged:1.31-alpine AS prod
 # Orígenes extra para la CSP (solo en local: API y Storage por http). Vacíos = misma
 # política que vercel.json.
 ENV CSP_CONNECT_EXTRA="" \
