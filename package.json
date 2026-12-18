@@ -2,10 +2,11 @@
   "name": "creacionesgael-web",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node --env-file-if-exists=.env scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "vitest run"

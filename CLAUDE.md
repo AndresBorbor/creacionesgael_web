@@ -23,3 +23,12 @@ oscuro. Puerto 5173. Lee productos de la API (`VITE_API_URL`, por defecto puerto
 - Evita transformaciones o `perspective` permanentes en tarjetas y fichas: dejan capas
   aparte y los iconos se ven pixelados (las animaciones de entrada usan fill `backwards`).
 - Pruebas con Vitest + Testing Library en `tests/`; además `npm run build`.
+- Rutas: `/producto/<id>` (los enlaces viejos `?producto=` siguen sirviendo), `/privacidad`
+  y `/terminos`. `npm run build` corre `scripts/prerender.mjs` (páginas estáticas con Open
+  Graph y JSON-LD, `sitemap.xml`, `robots.txt`); la lógica está en `scripts/seo.mjs` y se
+  prueba en `tests/seo.test.mjs`. Los textos del sitio viven en `src/sitio.ts` y se repiten
+  en `scripts/seo.mjs`: si cambias uno, cambia el otro.
+- Si cambian Privacidad o Términos (`src/components/PaginaLegal.tsx`), actualiza
+  `legalActualizado` en `src/sitio.ts`.
+- Cabeceras de seguridad en dos lugares que deben coincidir: `vercel.json` y
+  `docker/cabeceras.inc.template`.

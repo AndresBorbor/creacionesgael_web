@@ -104,3 +104,30 @@ docker run -p 8080:8080 creacionesgael/web
 `CSP_CONNECT_EXTRA` y `CSP_IMG_EXTRA` añaden orígenes a la CSP (solo en local, para la API y
 el Storage por http). Para todo junto: `npm run docker:up` en el
 [espacio de trabajo](https://github.com/AndresBorbor/creacionesgael).
+
+## SEO y vistas previas
+
+`npm run build` termina con `scripts/prerender.mjs`, que lee los productos de la API y
+genera en `dist/`:
+
+- `producto/<id>/index.html` por cada producto activo, con título, descripción, foto y
+  precio en Open Graph (lo que muestra WhatsApp o Facebook al compartir el enlace) y datos
+  estructurados `Product` para Google (precio en USD y disponibilidad).
+- La portada con datos `Store` y `WebSite`, y las páginas `/privacidad` y `/terminos`.
+- `sitemap.xml` y `robots.txt` (el sitemap solo si hay `VITE_SITE_URL`).
+
+React se monta encima de cada página; los enlaces viejos `/?producto=<id>` siguen
+funcionando. Si la API no responde al compilar, el build sigue y genera solo la portada y
+las páginas legales (con `PRERENDER_ESTRICTO=1`, falla). Los productos nuevos aparecen en
+su página estática al volver a desplegar; mientras tanto, Google los ve igual (ejecuta el
+JavaScript) y el enlace abre la ficha.
+
+En producción: define `VITE_SITE_URL`, verifica el dominio en Google Search Console
+(`GOOGLE_SITE_VERIFICATION`) y envía `https://<dominio>/sitemap.xml`.
+
+## Legal
+
+`/privacidad` y `/terminos` (`src/components/PaginaLegal.tsx`) son una base para una tienda
+pequeña en Ecuador (LOPDP, Defensa del Consumidor, propiedad intelectual). No son asesoría
+legal: conviene que las revise un abogado. Si cambian, actualiza `legalActualizado` en
+`src/sitio.ts`.

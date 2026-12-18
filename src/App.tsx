@@ -5,11 +5,13 @@ import { Categorias } from "./components/Categorias";
 import { DetalleProducto } from "./components/DetalleProducto";
 import { Encabezado } from "./components/Encabezado";
 import { AvisoGrande, Cargando } from "./components/Estados";
+import { Pie } from "./components/Pie";
 import { Portada } from "./components/Portada";
 import { TarjetaProducto } from "./components/TarjetaProducto";
 import { quitarTildes } from "./formato";
 import { useAvisos } from "./hooks/useAvisos";
 import { useFavoritos } from "./hooks/useFavoritos";
+import { useMetadatos } from "./hooks/useMetadatos";
 import { abrirEnRuta, productoEnRuta, quitarDeRuta } from "./ruta";
 import type { Categoria, Producto } from "./types";
 
@@ -42,6 +44,7 @@ export function App({
 
   const favoritos = useFavoritos();
   const { avisos, avisar } = useAvisos();
+  useMetadatos(abierto);
 
   // Categorías: una vez al inicio. Si fallan, el catálogo funciona igual.
   useEffect(() => {
@@ -109,7 +112,7 @@ export function App({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [soloFavoritos, intento]);
 
-  // Producto en la dirección (?producto=id): al llegar y con el botón atrás
+  // Producto en la dirección (/producto/id): al llegar y con el botón atrás
   useEffect(() => {
     const control = new AbortController();
     const sincronizar = () => {
@@ -280,12 +283,7 @@ export function App({
           )}
         </section>
       </main>
-      <footer className="pie">
-        <div className="envoltura">
-          <b>Creaciones Gael</b>
-          <span>Manualidades en fomix hechas a mano · © {new Date().getFullYear()}</span>
-        </div>
-      </footer>
+      <Pie />
       <Avisos avisos={avisos} />
       {abierto && (
         <DetalleProducto

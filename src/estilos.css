@@ -418,6 +418,22 @@ button { cursor: pointer; }
 .pie { margin-top: clamp(40px, 6vw, 72px); padding: 28px 0; background: var(--bg2); }
 .pie .envoltura { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--soft); font-weight: 600; }
 .pie b { color: var(--ink); font-family: var(--titulos); font-weight: 600; font-size: 1.1rem; }
+.pie-marca { display: flex; flex-direction: column; gap: 2px; }
+.pie-enlaces { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+.pie a { color: var(--rosa); text-underline-offset: 3px; }
+.pie-legal { flex-basis: 100%; margin: 8px 0 0; font-size: 0.88rem; font-weight: 600; }
+
+/* Privacidad y Términos */
+.legal-cabecera { padding: 20px 0 0; }
+.legal { max-width: 760px; margin: 24px auto 0; padding: clamp(24px, 5vw, 48px); }
+.legal h1 { font-size: clamp(2rem, 5vw, 2.6rem); }
+.legal h2 { font-size: 1.35rem; margin: 28px 0 8px; }
+.legal p, .legal li { color: var(--soft); }
+.legal b { color: var(--ink); }
+.legal ul { padding-left: 1.2rem; }
+.legal li + li { margin-top: 6px; }
+.legal a { color: var(--rosa); }
+.legal-fecha { margin: 6px 0 18px; font-size: 0.9rem; }
 
 /* Menos movimiento si la persona lo pidió en su sistema */
 @media (prefers-reduced-motion: reduce) {

@@ -1,21 +1,19 @@
-# nginx de la web en Docker. La imagen reemplaza ${CSP_*} al arrancar (envsubst).
-# Las cabeceras son las mismas de vercel.json; en local se suman los orígenes http de la
-# API y del Storage con CSP_CONNECT_EXTRA y CSP_IMG_EXTRA.
+# nginx de la web en Docker. La imagen procesa las plantillas al arrancar (envsubst):
+# este archivo queda en conf.d/default.conf y las cabeceras en conf.d/cabeceras.inc.
 server {
   listen 8080;
   server_name _;
   root /usr/share/nginx/html;
   index index.html;
   server_tokens off;
+  # Las redirecciones de nginx no deben llevar el puerto interno (8080)
+  absolute_redirect off;
 
   gzip on;
-  gzip_types text/css application/javascript image/svg+xml application/json;
+  gzip_types text/css application/javascript image/svg+xml application/json application/xml text/plain;
   gzip_min_length 1024;
 
-  add_header X-Content-Type-Options "nosniff" always;
-  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-  add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data: ${CSP_IMG_EXTRA}; connect-src 'self' https: ${CSP_CONNECT_EXTRA}; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
+  include /etc/nginx/conf.d/cabeceras.inc;
 
   location = /salud {
     access_log off;
@@ -25,18 +23,19 @@ server {
 
   # Archivos con hash en el nombre: se guardan en caché un año
   location /assets/ {
+    include /etc/nginx/conf.d/cabeceras.inc;
     add_header Cache-Control "public, max-age=31536000, immutable" always;
-    add_header X-Content-Type-Options "nosniff" always;
     try_files $uri =404;
   }
 
-  # Una sola página: todo lo demás sirve index.html (el producto va en ?producto=id)
+  location = /robots.txt { include /etc/nginx/conf.d/cabeceras.inc; add_header Cache-Control "public, max-age=3600" always; try_files $uri =404; }
+  location = /sitemap.xml { include /etc/nginx/conf.d/cabeceras.inc; add_header Cache-Control "public, max-age=3600" always; try_files $uri =404; }
+
+  # Páginas pre-renderizadas (/producto/<id>, /privacidad, /terminos) y, si no existe,
+  # la aplicación (index.html), que muestra el producto o avisa que ya no está.
   location / {
+    include /etc/nginx/conf.d/cabeceras.inc;
     add_header Cache-Control "no-cache" always;
-    add_header X-Content-Type-Options "nosniff" always;
-    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data: ${CSP_IMG_EXTRA}; connect-src 'self' https: ${CSP_CONNECT_EXTRA}; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
-    try_files $uri $uri/ /index.html;
+    try_files $uri $uri/index.html /index.html;
   }
 }

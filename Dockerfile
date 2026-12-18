@@ -23,8 +23,18 @@ CMD ["npx", "vite", "--host", "0.0.0.0", "--port", "5173", "--strictPort"]
 FROM deps AS build
 ARG VITE_API_URL=http://localhost:3001
 ARG VITE_WHATSAPP_NUMERO=
+ARG VITE_SITE_URL=
+ARG VITE_CORREO_CONTACTO=
+# Páginas por producto (scripts/prerender.mjs): de dónde leerlos al compilar. Si la API
+# no responde, el build sigue y solo genera portada y páginas legales.
+ARG PRERENDER_API_URL=
+ARG GOOGLE_SITE_VERIFICATION=
 ENV VITE_API_URL=${VITE_API_URL} \
-    VITE_WHATSAPP_NUMERO=${VITE_WHATSAPP_NUMERO}
+    VITE_WHATSAPP_NUMERO=${VITE_WHATSAPP_NUMERO} \
+    VITE_SITE_URL=${VITE_SITE_URL} \
+    VITE_CORREO_CONTACTO=${VITE_CORREO_CONTACTO} \
+    PRERENDER_API_URL=${PRERENDER_API_URL} \
+    GOOGLE_SITE_VERIFICATION=${GOOGLE_SITE_VERIFICATION}
 COPY . .
 RUN npm run build
 
@@ -33,8 +43,10 @@ FROM nginxinc/nginx-unprivileged:1.27-alpine AS prod
 # Orígenes extra para la CSP (solo en local: API y Storage por http). Vacíos = misma
 # política que vercel.json.
 ENV CSP_CONNECT_EXTRA="" \
-    CSP_IMG_EXTRA=""
+    CSP_IMG_EXTRA="" \
+    CSP_UPGRADE="upgrade-insecure-requests"
 COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY docker/cabeceras.inc.template /etc/nginx/templates/cabeceras.inc.template
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \

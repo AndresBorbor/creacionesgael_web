@@ -168,7 +168,8 @@ describe("ficha del producto", () => {
     const dialogo = await abrirFlor();
     expect(within(dialogo).getByRole("heading", { name: "Flor de fomix" })).toBeInTheDocument();
     expect(within(dialogo).getByText("Disponibles: 4")).toBeInTheDocument();
-    expect(window.location.search).toBe("?producto=id-1");
+    expect(window.location.pathname).toBe("/producto/id-1");
+    expect(document.title).toContain("Flor de fomix");
     expect(within(dialogo).getByRole("button", { name: "Cerrar" })).toHaveFocus();
 
     await userEvent.click(within(dialogo).getByRole("button", { name: "Ver foto 2 de 2" }));
@@ -179,7 +180,7 @@ describe("ficha del producto", () => {
     const texto = decodeURIComponent(whatsapp.getAttribute("href")!.split("text=")[1]);
     expect(whatsapp.getAttribute("href")).toContain("https://wa.me/593991234567");
     expect(texto).toContain("2 × Flor de fomix");
-    expect(texto).toContain("?producto=id-1");
+    expect(texto).toContain("/producto/id-1");
 
     await userEvent.keyboard("{Escape}");
     await waitForElementToBeRemoved(() => screen.queryByRole("dialog"));
@@ -201,7 +202,7 @@ describe("ficha del producto", () => {
     expect(within(dialogo).queryByRole("link", { name: "Pedir por WhatsApp" })).not.toBeInTheDocument();
   });
 
-  it("abre directamente el producto del enlace compartido", async () => {
+  it("abre el producto de un enlace antiguo (?producto=) y vuelve al catálogo", async () => {
     window.history.replaceState(null, "", "/?producto=id-1");
     render(<App esperaBusquedaMs={0} />);
     const dialogo = await screen.findByRole("dialog");
@@ -209,6 +210,24 @@ describe("ficha del producto", () => {
     await userEvent.click(within(dialogo).getByRole("button", { name: "Cerrar" }));
     await waitForElementToBeRemoved(() => screen.queryByRole("dialog"));
     expect(window.location.search).toBe("");
+  });
+
+  it("abre directamente el producto del enlace /producto/id y al cerrar vuelve a /", async () => {
+    window.history.replaceState(null, "", "/producto/id-1");
+    render(<App esperaBusquedaMs={0} />);
+    const dialogo = await screen.findByRole("dialog");
+    expect(within(dialogo).getByRole("heading", { name: "Flor de fomix" })).toBeInTheDocument();
+    await userEvent.click(within(dialogo).getByRole("button", { name: "Cerrar" }));
+    await waitForElementToBeRemoved(() => screen.queryByRole("dialog"));
+    expect(window.location.pathname).toBe("/");
+    expect(document.title).toBe("Creaciones Gael · Manualidades en fomix");
+  });
+
+  it("avisa si un producto de /producto/id ya no existe", async () => {
+    window.history.replaceState(null, "", "/producto/borrado");
+    render(<App esperaBusquedaMs={0} />);
+    expect(await screen.findByText("Ese producto ya no está disponible")).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/");
   });
 
   it("avisa si el producto del enlace ya no existe", async () => {

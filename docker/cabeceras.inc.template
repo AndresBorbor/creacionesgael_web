@@ -1,0 +1,11 @@
+# Cabeceras de seguridad (las mismas de vercel.json). Se incluyen en cada `location`
+# porque un add_header dentro de un bloque anula los del bloque de arriba.
+# La imagen reemplaza ${CSP_*} al arrancar; en local suman los orígenes http de la API y
+# del Storage. HSTS solo tiene efecto cuando el sitio se sirve por https.
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+add_header Cross-Origin-Opener-Policy "same-origin" always;
+add_header X-Frame-Options "DENY" always;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data: ${CSP_IMG_EXTRA}; connect-src 'self' https: ${CSP_CONNECT_EXTRA}; font-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; ${CSP_UPGRADE}" always;
